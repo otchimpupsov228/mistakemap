@@ -1,17 +1,31 @@
 /* ---------- Design tokens ----------
-   All colours and sizes live here, so the whole app stays consistent.
-   Text colours meet WCAG AA contrast (4.5:1 or more) on the backgrounds. */
+   All colours, sizes and motion settings live here, so the app stays consistent.
+   Text colours meet WCAG AA contrast (4.5:1 or more) on their backgrounds. */
 :root {
   --bg: #f6f7f9;
   --surface: #ffffff;
   --border: #dfe3e8;
+  --border-strong: #b8c0ca;
   --text: #1c2430;
   --text-muted: #5a6573;
   --accent: #2f5fd0;
+  --accent-hover: #254dad;
   --accent-soft: #e8eefb;
   --danger: #b42318;
+  --danger-soft: #fdecea;
 
-  --radius: 12px;
+  /* One soft colour per error type: tags now, charts later. */
+  --careless-bg: #fff4e0;
+  --careless-text: #8a4b00;
+  --forgot-bg: #f0ebfd;
+  --forgot-text: #5b3cc4;
+  --misunderstood-bg: #fdebee;
+  --misunderstood-text: #a3253b;
+  --time-bg: #e3f4f4;
+  --time-text: #0f6466;
+
+  --radius: 14px;
+  --radius-small: 8px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -21,6 +35,10 @@
 
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --nav-height: 60px;
+
+  /* A strong ease-out: movement starts fast, so the UI feels responsive. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-card: 0 1px 2px rgba(28, 36, 48, 0.04), 0 2px 8px rgba(28, 36, 48, 0.04);
 }
 
 /* ---------- Base ---------- */
@@ -38,13 +56,26 @@ body {
   font-size: 16px; /* 16px stops iPhones zooming in when an input is tapped */
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* we draw our own press feedback */
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
   margin: 0 0 var(--space-3);
+}
+
+/* Big text gets tighter letter-spacing and line-height; body text stays normal. */
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -56,24 +87,35 @@ a {
   outline-offset: 2px;
 }
 
+h1[tabindex='-1']:focus {
+  outline: none; /* focus is moved here for screen readers; no ring needed */
+}
+
 .muted {
   color: var(--text-muted);
 }
 
-/* ---------- Layout ---------- */
+/* ---------- Header and nav ----------
+   The header is a translucent layer: content scrolls underneath it. */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-3) var(--space-5);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(223, 227, 232, 0.8);
 }
 
 .brand {
   font-weight: 700;
   font-size: 1.15rem;
+  letter-spacing: -0.01em;
   color: var(--text);
   text-decoration: none;
 }
@@ -85,20 +127,28 @@ a {
 
 .nav a {
   padding: var(--space-2) var(--space-3);
-  border-radius: 8px;
+  border-radius: var(--radius-small);
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 160ms var(--ease-out);
 }
 
-.nav a:hover,
 .nav a[aria-current='page'] {
   background: var(--accent-soft);
   color: var(--accent);
 }
 
+.nav a:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Layout ---------- */
 .main {
-  max-width: 960px;
+  max-width: 880px;
   margin: 0 auto;
   padding: var(--space-5);
 }
@@ -108,52 +158,124 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--space-5);
+  box-shadow: var(--shadow-card);
 }
 
-/* ---------- Phone layout ----------
-   On narrow screens the nav moves to a bar at the bottom,
-   where it is easy to reach with a thumb. */
-@media (max-width: 640px) {
-  .header {
-    padding: var(--space-3) var(--space-4);
-  }
+.card + .card,
+.banner + .card,
+.status + .card,
+.status + .banner {
+  margin-top: var(--space-4);
+}
 
-  .nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 10;
-    justify-content: space-around;
-    height: calc(var(--nav-height) + env(safe-area-inset-bottom));
-    padding: var(--space-1) var(--space-1) env(safe-area-inset-bottom);
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-  }
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
 
-  .nav a {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
-    padding: var(--space-2) var(--space-1);
-  }
+.page-header h1 {
+  margin: 0;
+}
 
-  .main {
-    padding: var(--space-4);
-    /* leave room so the bottom nav never covers content */
-    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + var(--space-4));
-  }
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  font-weight: 500;
+  text-decoration: none;
+}
 
-  .card {
-    padding: var(--space-4);
+/* ---------- Buttons ----------
+   Every button shrinks slightly the moment it's pressed, so the app
+   feels like it heard you. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* comfortable to tap */
+  padding: var(--space-2) var(--space-5);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-small);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-danger-quiet {
+  background: transparent;
+  color: var(--danger);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.9rem;
+}
+
+/* A button that looks like a link (for small inline actions like Undo). */
+.btn-link {
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Hover effects only on devices with a real mouse. On phones a tap would
+   leave the hover style "stuck". */
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-secondary:hover {
+    background: var(--bg);
+  }
+  .btn-danger-quiet:hover {
+    background: var(--danger-soft);
+  }
+  .choice:hover {
+    border-color: var(--accent);
   }
 }
 
-/* ---------- Headings that receive focus on screen change ---------- */
-h1[tabindex='-1']:focus {
-  outline: none; /* focus is moved here for screen readers; no ring needed */
+/* Touch screens: keep small buttons big enough to hit with a thumb. */
+@media (pointer: coarse) {
+  .btn-small,
+  .btn-link {
+    min-height: 44px;
+  }
 }
 
 /* ---------- Forms ---------- */
@@ -167,9 +289,9 @@ h1[tabindex='-1']:focus {
 }
 
 .form-section h2 {
-  font-size: 1rem;
+  font-size: 0.875rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em; /* small capitals read better with a little extra spacing */
   color: var(--text-muted);
 }
 
@@ -209,13 +331,16 @@ fieldset.field {
 .field input[type='date'],
 .field select {
   width: 100%;
-  min-height: 44px; /* big enough to tap comfortably */
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   font: inherit;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid #b8c0ca;
-  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .field input::placeholder {
@@ -256,9 +381,17 @@ fieldset.field {
   align-items: flex-start;
   padding: var(--space-3);
   background: var(--surface);
-  border: 1px solid #b8c0ca;
-  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.choice:active {
+  transform: scale(0.98);
 }
 
 .choice input {
@@ -307,40 +440,33 @@ fieldset.field {
   border-color: var(--danger);
 }
 
-/* ---------- Buttons ---------- */
-.btn {
-  min-height: 44px;
-  padding: var(--space-2) var(--space-5);
-  font: inherit;
-  font-weight: 600;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  cursor: pointer;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background: #254dad;
-}
-
 .form-actions {
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
 
-/* ---------- Status messages ---------- */
+/* ---------- Status messages ----------
+   They fade and rise in slightly, so they don't just pop into place. */
 .status:empty {
   display: none;
 }
 
 .status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
   margin-top: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border-radius: 8px;
+  border-radius: var(--radius-small);
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 
 .status-success {
@@ -349,17 +475,287 @@ fieldset.field {
 }
 
 .status-error {
-  background: #fdecea;
+  background: var(--danger-soft);
   color: var(--danger);
 }
 
+.status-neutral {
+  margin: 0 0 var(--space-4);
+  background: #1c2430;
+  color: #fff;
+}
+
+.status-neutral .btn-link {
+  color: #fff;
+}
+
+/* ---------- Banner (sample data) ---------- */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent-soft);
+  border: 1px solid #c9d6f5;
+  border-radius: var(--radius);
+}
+
+.banner p {
+  margin: 0;
+}
+
+/* ---------- Empty states ---------- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-6) var(--space-5);
+}
+
+.empty-state p {
+  max-width: 46ch;
+  margin: 0 auto var(--space-5);
+}
+
+.empty-state-small {
+  padding: var(--space-5) 0 var(--space-3);
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.filters .field {
+  margin: 0;
+}
+
+.filters label {
+  font-size: 0.875rem;
+}
+
+.list-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.list-summary p {
+  margin: 0;
+}
+
+/* ---------- Mistake list ---------- */
+.mistake-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mistake {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.mistake:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.mistake > * {
+  grid-column: 1;
+}
+
+.mistake-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.mistake-title {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.marks {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--danger);
+}
+
+.mistake-meta {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.mistake-note {
+  margin: var(--space-2) 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+/* Edit/Delete sit to the right of the entry on wide screens. */
+.mistake-actions {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  align-self: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.tag {
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tag-careless {
+  background: var(--careless-bg);
+  color: var(--careless-text);
+}
+.tag-forgot {
+  background: var(--forgot-bg);
+  color: var(--forgot-text);
+}
+.tag-misunderstood {
+  background: var(--misunderstood-bg);
+  color: var(--misunderstood-text);
+}
+.tag-time {
+  background: var(--time-bg);
+  color: var(--time-text);
+}
+.tag-sample {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-strong);
+}
+
+/* ---------- Phone layout ----------
+   On narrow screens the nav moves to a translucent bar at the bottom,
+   where it is easy to reach with a thumb. */
 @media (max-width: 640px) {
+  /* The header must not use backdrop-filter here: it would trap the fixed
+     nav inside the header instead of the bottom of the screen. */
+  .header {
+    position: static;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    justify-content: space-around;
+    height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+    padding: var(--space-1) var(--space-1) env(safe-area-inset-bottom);
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-top: 1px solid rgba(223, 227, 232, 0.8);
+  }
+
+  .nav a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .main {
+    padding: var(--space-4);
+    /* leave room so the bottom nav never covers content */
+    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + var(--space-4));
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
   .field-row,
-  .cards .choices {
+  .cards .choices,
+  .filters {
     grid-template-columns: 1fr;
   }
 
   .form-actions .btn {
     width: 100%;
+  }
+
+  /* Edit/Delete move under the entry on phones. */
+  .mistake {
+    grid-template-columns: 1fr;
+  }
+
+  .mistake-actions {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: var(--space-3);
+  }
+
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Accessibility preferences ---------- */
+
+/* Reduced motion: keep gentle fades, remove movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transform: none !important;
+  }
+}
+
+/* Reduced transparency: make the bars solid. */
+@media (prefers-reduced-transparency: reduce) {
+  .header,
+  .nav {
+    background: var(--surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }

@@ -1,6 +1,8 @@
 import './styles.css';
 import { startRouter, type Route } from './router';
 import { el } from './ui/dom';
+import { editView } from './views/editView';
+import { listView } from './views/listView';
 import { logView } from './views/logView';
 import { placeholderView } from './views/placeholderView';
 
@@ -12,11 +14,8 @@ const ROUTES: Route[] = [
     view: placeholderView('Dashboard', 'Your weakest topics and mistake patterns will appear here.'),
   },
   { path: '/log', title: 'Log a mistake', view: logView },
-  {
-    path: '/mistakes',
-    title: 'Mistakes',
-    view: placeholderView('Mistakes', 'A list of everything you have logged will appear here.'),
-  },
+  { path: '/mistakes', title: 'Mistakes', view: listView },
+  { path: '/edit/:id', title: 'Edit mistake', view: editView, navPath: '/mistakes' },
   { path: '/plan', title: 'Weekly plan', view: placeholderView('Weekly plan', 'Your plan for the week will appear here.') },
   { path: '/data', title: 'Your data', view: placeholderView('Your data', 'Export and import will appear here.') },
 ];

@@ -20,11 +20,11 @@ using past papers.
 _Coming in the next milestones:_
 
 - [x] Log a mistake (level, subject, paper, topic, question reference, marks lost, error type, note, date), with checks: marks lost must be a whole number from 1 to 100, and the date can't be in the future
-- [ ] List, filter, edit and delete mistakes
+- [x] List, filter (subject, topic, error type), edit and delete mistakes, with Undo after a delete
 - [ ] Dashboard: weakest topics, most common error type, mistakes per week
 - [ ] Weekly plan generated from your own data, with tick-offs
 - [ ] Export and import all data as JSON
-- [ ] Sample data for trying it out
+- [x] Sample data for trying it out: clearly labelled fake entries that can be cleared without touching your own
 
 ## How to run it
 
