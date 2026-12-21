@@ -1,0 +1,30 @@
+# Dependencies (reinstalled with `npm install`, never committed)
+node_modules/
+
+# Build output (Cloudflare Pages builds this itself)
+dist/
+
+# Secrets: never commit these. API keys belong in environment secrets.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.dev.vars
+.wrangler/
+
+# Logs and caches
+*.log
+npm-debug.log*
+.vite/
+coverage/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Claude Code local settings (may contain personal paths)
+.claude/settings.local.json
