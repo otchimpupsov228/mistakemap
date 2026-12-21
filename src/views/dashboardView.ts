@@ -16,6 +16,7 @@ import { loadData } from '../storage';
 import type { Mistake, Subject } from '../types';
 import { BAR_STYLE, categoryAxis, createBarChart, TOOLTIP_STYLE, valueAxis } from '../ui/charts';
 import { el } from '../ui/dom';
+import { countUp } from '../ui/motion';
 import { loadSampleButton, sampleBanner } from '../ui/sample';
 import { showMistakesFor } from './listView';
 
@@ -151,16 +152,18 @@ function statTiles(mistakes: Mistake[]): HTMLElement {
   const weeks = mistakesPerWeek(mistakes, todayISO(), 2);
   const [lastWeek, thisWeek] = weeks;
   return el('section', { className: 'tiles', attrs: { 'aria-label': 'Totals' } }, [
-    tile('Mistakes logged', String(mistakes.length)),
-    tile('Marks lost', String(totalMarks(mistakes))),
-    tile('This week', String(thisWeek.count), `Last week: ${lastWeek.count}`),
+    tile('Mistakes logged', mistakes.length),
+    tile('Marks lost', totalMarks(mistakes)),
+    tile('This week', thisWeek.count, `Last week: ${lastWeek.count}`),
   ]);
 }
 
-function tile(label: string, value: string, detail?: string): HTMLElement {
+function tile(label: string, value: number, detail?: string): HTMLElement {
+  const valueNode = el('p', { className: 'tile-value' });
+  countUp(valueNode, value); // the number counts up from 0
   return el('div', { className: 'tile' }, [
     el('p', { className: 'tile-label', text: label }),
-    el('p', { className: 'tile-value', text: value }),
+    valueNode,
     detail && el('p', { className: 'tile-detail', text: detail }),
   ]);
 }

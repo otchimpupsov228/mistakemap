@@ -14,6 +14,7 @@ import type { View } from '../router';
 import { loadData, savePlan, setPlanItemDone } from '../storage';
 import type { PlanItem, WeeklyPlan } from '../types';
 import { el } from '../ui/dom';
+import { prefersReducedMotion, replayClass } from '../ui/motion';
 import { loadSampleButton, sampleBanner } from '../ui/sample';
 import { showMistakesFor } from './listView';
 
@@ -113,7 +114,7 @@ function planCard(plan: WeeklyPlan, render: (focusId?: string) => void): HTMLEle
       el('div', {
         className: 'meter',
         attrs: { role: 'progressbar', 'aria-label': 'Minutes done', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(percent) },
-      }, [el('div', { className: 'meter-fill', style: { width: `${percent}%` } })]),
+      }, [meterFill(percent)]),
     ]),
 
     allDone &&
@@ -136,6 +137,25 @@ function planCard(plan: WeeklyPlan, render: (focusId?: string) => void): HTMLEle
   ]);
 }
 
+// The meter's last width, so after a re-draw it slides from there to the new
+// width instead of jumping. (null = first time: it grows from 0.)
+let lastPercent: number | null = null;
+
+function meterFill(percent: number): HTMLElement {
+  // The real width is set straight away, so it's always correct...
+  const fill = el('div', { className: 'meter-fill', style: { width: `${percent}%` } });
+  // ...and an animation (Web Animations API) only shows it sliding there.
+  const from = lastPercent ?? 0;
+  if (from !== percent && !prefersReducedMotion()) {
+    fill.animate([{ width: `${from}%` }, { width: `${percent}%` }], {
+      duration: 600,
+      easing: 'cubic-bezier(0.23, 1, 0.32, 1)', // the same ease-out as the CSS
+    });
+  }
+  lastPercent = percent;
+  return fill;
+}
+
 function planItem(item: PlanItem, render: (focusId?: string) => void): HTMLElement {
   const checkboxId = `plan-${item.id.replace(/[^a-z0-9]/gi, '-')}`;
   const title = item.kind === 'topic' ? `Redo ${item.topic}` : 'Timed practice';
@@ -146,6 +166,10 @@ function planItem(item: PlanItem, render: (focusId?: string) => void): HTMLEleme
       change: () => {
         setPlanItemDone(item.id, checkbox.checked);
         render(`#${checkboxId}`); // keep focus on the same checkbox
+        // The screen was re-drawn, so find the new checkbox and give only
+        // this one the little "pop" (see .just-ticked in motion.css).
+        const fresh = document.getElementById(checkboxId);
+        if (fresh && checkbox.checked) replayClass(fresh, 'just-ticked');
       },
     },
   });

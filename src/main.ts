@@ -44,6 +44,18 @@ const header = el('header', { className: 'header' }, [
   nav,
 ]);
 
+// On wide screens a highlight pill slides along the nav to the current page.
+// It's decoration only, so screen readers skip it (aria-current does the job).
+const navPill = el('span', { className: 'nav-pill', attrs: { 'aria-hidden': 'true' } });
+nav.prepend(navPill);
+
+function moveNavPill(): void {
+  const current = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+  if (!current) return;
+  navPill.style.width = `${current.offsetWidth}px`;
+  navPill.style.transform = `translateX(${current.offsetLeft}px)`;
+}
+
 const main = el('main', { className: 'main', attrs: { id: 'main' } });
 
 // If the browser blocks storage, nothing can be saved: say so clearly on every screen.
@@ -56,3 +68,10 @@ const storageWarning = storageWorks()
 
 document.querySelector('#app')!.append(...[header, storageWarning, main].filter((part): part is HTMLElement => Boolean(part)));
 startRouter(ROUTES, main, '/dashboard');
+
+// The router has marked the current link; put the pill there without sliding,
+// then turn sliding on for later page changes.
+moveNavPill();
+requestAnimationFrame(() => navPill.classList.add('is-ready'));
+window.addEventListener('hashchange', moveNavPill); // runs after the router's own listener
+window.addEventListener('resize', moveNavPill);

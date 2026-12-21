@@ -36,6 +36,7 @@ export function matchPath(pattern: string, path: string): Record<string, string>
 
 export function startRouter(routes: Route[], container: HTMLElement, defaultPath: string): void {
   let cleanup: void | (() => void);
+  let enterTimer: ReturnType<typeof setTimeout> | undefined;
 
   function show(): void {
     const path = location.hash.slice(1); // '#/log' -> '/log'
@@ -65,6 +66,14 @@ export function startRouter(routes: Route[], container: HTMLElement, defaultPath
       if (link.getAttribute('href') === navHref) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
+
+    // Play the entrance animation (see .is-entering in motion.css), then
+    // remove the class so later re-draws on the same screen don't replay it.
+    container.classList.remove('is-entering');
+    void container.offsetWidth; // makes the browser restart the animation
+    container.classList.add('is-entering');
+    clearTimeout(enterTimer);
+    enterTimer = setTimeout(() => container.classList.remove('is-entering'), 900);
 
     // Move keyboard/screen-reader focus to the new screen's heading.
     container.querySelector<HTMLElement>('h1')?.focus();

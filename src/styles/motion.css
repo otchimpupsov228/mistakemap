@@ -1,0 +1,168 @@
+/* ---------- Motion ----------
+   Rules we follow:
+   - Motion explains something: a new screen arriving, a number being counted,
+     a task getting ticked. Nothing loops or moves for no reason.
+   - Fast and ease-out (quick start, soft stop), mostly under half a second.
+   - Only transform, opacity, filter and clip-path are animated: the browser
+     can do those smoothly without re-laying out the page.
+   - Everything here is inside "no-preference": if someone has asked their
+     device to reduce motion, none of it runs. */
+
+/* The nav's sliding highlight pill (desktop). It sits behind the links.
+   (.nav gets position: relative in layout.css, so phone.css can still fix it
+   to the bottom of the screen.) */
+.nav a {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-raised);
+}
+
+/* The pill now draws the highlight, so the link itself stays clear. */
+.nav a[aria-current='page'] {
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .nav-pill {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --- Moves: the nav pill glides to the page you picked. --- */
+  .nav-pill.is-ready {
+    transition:
+      transform 380ms var(--ease-out),
+      width 380ms var(--ease-out);
+  }
+
+  /* --- Page entrance: blocks rise and fade in, one just after another. --- */
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  .main.is-entering > :not(.dashboard),
+  .main.is-entering .dashboard > *,
+  .main.is-entering .steps > li,
+  .main.is-entering .plan-list > li,
+  .main.is-entering .mistake-list > li {
+    animation: rise-in 560ms var(--ease-out) both;
+  }
+
+  /* The stagger: each next block starts 60ms later. */
+  .main.is-entering > :nth-child(2),
+  .main.is-entering .dashboard > :nth-child(2),
+  .main.is-entering :is(.steps, .plan-list, .mistake-list) > :nth-child(1) {
+    animation-delay: 60ms;
+  }
+  .main.is-entering > :nth-child(3),
+  .main.is-entering .dashboard > :nth-child(3),
+  .main.is-entering :is(.steps, .plan-list, .mistake-list) > :nth-child(2) {
+    animation-delay: 120ms;
+  }
+  .main.is-entering > :nth-child(4),
+  .main.is-entering .dashboard > :nth-child(4),
+  .main.is-entering :is(.steps, .plan-list, .mistake-list) > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .main.is-entering > :nth-child(n + 5),
+  .main.is-entering .dashboard > :nth-child(n + 5),
+  .main.is-entering :is(.steps, .plan-list, .mistake-list) > :nth-child(n + 4) {
+    animation-delay: 240ms;
+  }
+
+  /* --- The weakest topic comes into focus, like a camera. --- */
+  @keyframes focus-in {
+    from {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  .hero-topic {
+    animation: focus-in 800ms var(--ease-out) 150ms both;
+  }
+
+  /* The hero's colour glow brightens as the card arrives. */
+  @keyframes glow-in {
+    from {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(50% 80% at 85% 10%, rgba(120, 160, 255, 0.35), transparent 70%);
+    animation: glow-in 1200ms var(--ease-out) both;
+  }
+
+  .hero > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* --- Types of mistake: the bar wipes in from left to right. --- */
+  @keyframes wipe-in {
+    from {
+      clip-path: inset(0 100% 0 0 round 6px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 6px);
+    }
+  }
+
+  .segbar {
+    animation: wipe-in 900ms var(--ease-out) 200ms both;
+  }
+
+  /* --- Plan: the circle you tick pops, like a real button. --- */
+  @keyframes tick-pop {
+    40% {
+      transform: scale(1.22);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .plan-item input[type='checkbox'].just-ticked {
+    animation: tick-pop 360ms var(--ease-out);
+  }
+
+  /* --- Cards lift a little under a mouse (not on touch screens). --- */
+  @media (hover: hover) and (pointer: fine) {
+    .tile,
+    .steps li {
+      transition:
+        transform 250ms var(--ease-out),
+        box-shadow 250ms var(--ease-out);
+    }
+    .tile:hover,
+    .steps li:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+  }
+}

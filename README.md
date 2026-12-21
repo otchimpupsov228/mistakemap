@@ -90,6 +90,8 @@ lets the page load its own files.
 | Hash routes (`#/plan`) | Every screen has its own link and the back button works, without needing server setup. |
 | No `innerHTML` | All text you type is put on the page as plain text, so it can never run as code. |
 | Strict security headers | Even if something slipped through, the browser refuses to run scripts or load anything from other websites. |
+| Dark "Midnight" theme | Easy on the eyes for late-night revision. Every text colour was measured for contrast (WCAG AA), and the chart colours were checked to stay apart for colour-blind people. |
+| Motion with no animation library | Plain CSS animations plus a few lines of TypeScript (`src/styles/motion.css`, `src/ui/motion.ts`). Nothing loops, and it all switches off if your device is set to reduce motion. |
 
 ## Privacy
 
@@ -106,7 +108,7 @@ lets the page load its own files.
 - **Topics are free text.** "Integration" and "integration" are grouped together, but a typo like "Integraton" counts as a separate topic. The topic box suggests ones you've used before to help with this.
 - **The plan is simple rules, not a tutor.** It tells you *what* to revise and gives a general tip; it doesn't teach the topic.
 - **No exam content.** You type your own short notes; the app has no questions, answers or mark schemes.
-- **Light theme only**, English only. Weeks start on Monday.
+- **Dark theme only** ("Midnight"), English only. Weeks start on Monday.
 - **Needs internet to open the page** (it's not an installable offline app). Once open, nothing is sent anywhere.
 
 ## How to play-test

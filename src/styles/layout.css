@@ -36,6 +36,7 @@
 /* On wide screens the nav is a segmented control: the current page is a
    raised white pill inside a grey track. */
 .nav {
+  position: relative; /* the sliding pill is placed inside it */
   display: flex;
   gap: 2px;
   padding: 3px;

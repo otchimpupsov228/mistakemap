@@ -18,6 +18,8 @@ declare module 'chart.js' {
   }
 }
 
+import { prefersReducedMotion } from './motion';
+
 // Chart.js setup, shared by every chart in the app.
 // We only register the pieces we use (bar charts, two axes, tooltips), so the
 // rest of Chart.js is left out of the build and the app stays small.
@@ -112,5 +114,15 @@ export const TOOLTIP_STYLE = {
 
 /** Creates a bar chart, with our value-label plugin available. */
 export function createBarChart(canvas: HTMLCanvasElement, config: ChartConfiguration<'bar'>): Chart<'bar'> {
-  return new Chart(canvas, { ...config, plugins: [valueLabels] });
+  // Bars grow from the axis when the chart first appears, one shortly after
+  // another. Skipped if the person has asked their device for less motion.
+  const animation = prefersReducedMotion()
+    ? false
+    : {
+        duration: 800,
+        easing: 'easeOutQuart' as const,
+        delay: (context: { type: string; mode: string; dataIndex: number }) =>
+          context.type === 'data' && context.mode === 'default' ? context.dataIndex * 60 : 0,
+      };
+  return new Chart(canvas, { ...config, options: { ...config.options, animation }, plugins: [valueLabels] });
 }

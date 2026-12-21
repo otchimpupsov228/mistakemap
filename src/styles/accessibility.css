@@ -13,9 +13,6 @@
       transform: none;
     }
   }
-  .meter-fill {
-    transition: none;
-  }
 }
 
 /* Reduced transparency: make the bars solid. */
