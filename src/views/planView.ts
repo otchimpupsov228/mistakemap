@@ -164,7 +164,9 @@ function planItem(item: PlanItem, render: (focusId?: string) => void): HTMLEleme
   const title = item.kind === 'topic' ? `Redo ${item.topic}` : 'Timed practice';
 
   const checkbox = el('input', {
-    attrs: { type: 'checkbox', id: checkboxId },
+    // A name of its own: some browsers leave struck-through text (a ticked
+    // title) out of the label, so the topic would go missing for screen readers.
+    attrs: { type: 'checkbox', id: checkboxId, 'aria-label': `${title}, ${SUBJECT_LABELS[item.subject]} · ${item.minutes} min` },
     on: {
       change: () => {
         setPlanItemDone(item.id, checkbox.checked);

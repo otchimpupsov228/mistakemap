@@ -73,10 +73,9 @@ fieldset.field {
 
 .field input:focus,
 .field select:focus {
-  outline: none;
-  background: var(--fill);
+  /* The border turns blue, and the app-wide focus ring (base.css: a solid
+     3px blue outline, 6.9:1 against the card) shows around the field. */
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(90, 169, 255, 0.22);
 }
 
 .field-error {
