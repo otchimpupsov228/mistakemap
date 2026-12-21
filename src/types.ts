@@ -24,6 +24,7 @@ export interface MistakeInput {
 /** A saved mistake: the input plus a unique id. */
 export interface Mistake extends MistakeInput {
   id: string;
+  isSample?: boolean; // true for the fake demo entries, so they can be cleared on their own
 }
 
 /** Everything saved in localStorage, under one key. */

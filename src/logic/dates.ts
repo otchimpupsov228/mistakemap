@@ -21,3 +21,20 @@ export function isValidISODate(text: string): boolean {
   const date = new Date(year, month - 1, day);
   return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
 }
+
+/** Adds (or with a negative number, subtracts) whole days from a "YYYY-MM-DD" date. */
+export function addDays(isoDate: string, days: number): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  // Building the date from local parts avoids daylight-saving surprises.
+  return todayISO(new Date(year, month - 1, day + days));
+}
+
+/** Shows a date the friendly way, e.g. "20 Dec 2026". */
+export function formatDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
