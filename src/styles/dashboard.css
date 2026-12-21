@@ -1,6 +1,10 @@
 /* ---------- Dashboard ---------- */
 .dashboard {
   display: grid;
+  /* minmax(0, 1fr): the column may shrink to the screen width. A plain grid
+     column can't get narrower than its widest content (like a chart canvas),
+     which would push the page wider than a phone screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -98,7 +102,7 @@
 /* Three headline numbers. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* same reason as .dashboard */
   gap: var(--space-4);
 }
 
@@ -115,6 +119,7 @@
 
 .tile p {
   margin: 0;
+  overflow-wrap: anywhere; /* a long word wraps instead of widening the tile */
 }
 
 .tile-label {
@@ -150,6 +155,9 @@
 .chart-box {
   position: relative;
   width: 100%;
+  /* When the window shrinks, Chart.js redraws the canvas a moment later.
+     Clipping stops the old, wider canvas from pushing the page sideways. */
+  overflow: hidden;
 }
 
 /* One bar split into parts (types of mistake). 2px white gaps separate the parts. */
@@ -219,6 +227,9 @@
 .table-view {
   margin-top: var(--space-4);
   font-size: 0.9rem;
+  /* On a narrow phone a table can be wider than its card: it scrolls
+     sideways inside the card instead of widening the whole page. */
+  overflow-x: auto;
 }
 
 .table-view summary {

@@ -96,4 +96,9 @@
   .status-neutral {
     border-radius: 18px;
   }
+
+  /* Three tiles side by side on a 360px screen: less padding so the labels fit. */
+  .tile {
+    padding: var(--space-4);
+  }
 }
