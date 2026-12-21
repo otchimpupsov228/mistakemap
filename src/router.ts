@@ -2,31 +2,60 @@
 // screen. Changing the hash doesn't reload the page, and it works on any
 // static host with no server setup, which is perfect for Cloudflare Pages.
 
-/** A screen draws itself into the container it is given. */
-export type View = (container: HTMLElement) => void;
+/** A screen draws itself into the container. `params` holds parts like :id from the path. */
+export type View = (container: HTMLElement, params: Record<string, string>) => void;
 
 export interface Route {
-  path: string; // e.g. '/log'
+  path: string; // e.g. '/log', or '/edit/:id' where :id can be anything
   title: string; // shown in the browser tab
   view: View;
+  navPath?: string; // which nav link to highlight, if not this route's own path
+}
+
+/** Checks a path like '/edit/abc' against a pattern like '/edit/:id'. */
+export function matchPath(pattern: string, path: string): Record<string, string> | null {
+  const patternParts = pattern.split('/');
+  const pathParts = path.split('/');
+  if (patternParts.length !== pathParts.length) return null;
+
+  const params: Record<string, string> = {};
+  for (let i = 0; i < patternParts.length; i++) {
+    if (patternParts[i].startsWith(':')) {
+      if (pathParts[i] === '') return null; // a :param can't be empty
+      params[patternParts[i].slice(1)] = decodeURIComponent(pathParts[i]);
+    } else if (patternParts[i] !== pathParts[i]) {
+      return null;
+    }
+  }
+  return params;
 }
 
 export function startRouter(routes: Route[], container: HTMLElement, defaultPath: string): void {
   function show(): void {
     const path = location.hash.slice(1); // '#/log' -> '/log'
-    const route = routes.find((r) => r.path === path);
-    if (!route) {
+
+    let route: Route | undefined;
+    let params: Record<string, string> | null = null;
+    for (const candidate of routes) {
+      params = matchPath(candidate.path, path);
+      if (params) {
+        route = candidate;
+        break;
+      }
+    }
+    if (!route || !params) {
       location.replace(`#${defaultPath}`); // unknown address: go to the default screen
       return;
     }
 
     document.title = `${route.title} · MistakeMap`;
     container.replaceChildren(); // clear the old screen
-    route.view(container);
+    route.view(container, params);
 
     // Highlight the current link in the nav (aria-current also tells screen readers).
+    const navHref = `#${route.navPath ?? route.path}`;
     for (const link of document.querySelectorAll('.nav a')) {
-      if (link.getAttribute('href') === `#${path}`) link.setAttribute('aria-current', 'page');
+      if (link.getAttribute('href') === navHref) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
 

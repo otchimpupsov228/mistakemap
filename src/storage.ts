@@ -63,3 +63,58 @@ export function addMistake(input: MistakeInput): Mistake | null {
   data.mistakes.push(mistake);
   return saveData(data) ? mistake : null;
 }
+
+/** Finds one mistake by its id (or undefined if it doesn't exist). */
+export function getMistake(id: string): Mistake | undefined {
+  return loadData().mistakes.find((m) => m.id === id);
+}
+
+/** Replaces a mistake's details, keeping its id and sample flag. Returns false if it failed. */
+export function updateMistake(id: string, input: MistakeInput): boolean {
+  const data = loadData();
+  const index = data.mistakes.findIndex((m) => m.id === id);
+  if (index === -1) return false;
+  const old = data.mistakes[index];
+  // Build the new object from the input so a removed note really disappears.
+  data.mistakes[index] = { id: old.id, ...input, ...(old.isSample ? { isSample: true } : {}) };
+  return saveData(data);
+}
+
+/**
+ * Deletes a mistake. Returns the deleted mistake and where it was,
+ * so the Undo button can put it back in the same place.
+ */
+export function deleteMistake(id: string): { mistake: Mistake; index: number } | null {
+  const data = loadData();
+  const index = data.mistakes.findIndex((m) => m.id === id);
+  if (index === -1) return null;
+  const [mistake] = data.mistakes.splice(index, 1);
+  return saveData(data) ? { mistake, index } : null;
+}
+
+/** Puts a deleted mistake back where it was (used by Undo). */
+export function restoreMistake(mistake: Mistake, index: number): boolean {
+  const data = loadData();
+  data.mistakes.splice(index, 0, mistake);
+  return saveData(data);
+}
+
+/** True if any sample (demo) entries are loaded. */
+export function hasSampleData(): boolean {
+  return loadData().mistakes.some((m) => m.isSample);
+}
+
+/** Adds the demo entries, each marked with isSample so they can be cleared later. */
+export function addSampleData(samples: MistakeInput[]): boolean {
+  const data = loadData();
+  data.mistakes = data.mistakes.filter((m) => !m.isSample); // never load them twice
+  data.mistakes.push(...samples.map((input) => ({ id: newId(), ...input, isSample: true })));
+  return saveData(data);
+}
+
+/** Removes only the demo entries. The user's real entries are kept. */
+export function clearSampleData(): boolean {
+  const data = loadData();
+  data.mistakes = data.mistakes.filter((m) => !m.isSample);
+  return saveData(data);
+}
