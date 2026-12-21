@@ -44,3 +44,12 @@ export function formatDayMonth(isoDate: string): string {
   const [year, month, day] = isoDate.split('-').map(Number);
   return new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 }
+
+/** Whole days from one "YYYY-MM-DD" date to another (later date minus earlier). */
+export function daysBetween(from: string, to: string): number {
+  const toTime = (iso: string) => {
+    const [year, month, day] = iso.split('-').map(Number);
+    return Date.UTC(year, month - 1, day); // UTC avoids daylight-saving hours
+  };
+  return Math.round((toTime(to) - toTime(from)) / 86_400_000); // ms in a day
+}

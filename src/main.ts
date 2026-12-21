@@ -2,20 +2,20 @@ import './styles.css';
 import { startRouter, type Route } from './router';
 import { el } from './ui/dom';
 import { dashboardView } from './views/dashboardView';
+import { dataView } from './views/dataView';
 import { editView } from './views/editView';
 import { listView } from './views/listView';
 import { logView } from './views/logView';
 import { planView } from './views/planView';
-import { placeholderView } from './views/placeholderView';
 
-// Every screen in the app. The ones marked "placeholder" are built in later milestones.
+// Every screen in the app.
 const ROUTES: Route[] = [
   { path: '/dashboard', title: 'Dashboard', view: dashboardView },
   { path: '/log', title: 'Log a mistake', view: logView },
   { path: '/mistakes', title: 'Mistakes', view: listView },
   { path: '/edit/:id', title: 'Edit mistake', view: editView, navPath: '/mistakes' },
   { path: '/plan', title: 'Weekly plan', view: planView },
-  { path: '/data', title: 'Your data', view: placeholderView('Your data', 'Export and import will appear here.') },
+  { path: '/data', title: 'Your data', view: dataView },
 ];
 
 const NAV_ITEMS = [

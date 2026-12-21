@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isValidISODate, todayISO } from '../src/logic/dates';
+import { daysBetween, isValidISODate, todayISO } from '../src/logic/dates';
 import { validateMistake } from '../src/logic/validation';
 
 const TODAY = '2026-12-21';
@@ -117,5 +117,13 @@ describe('dates', () => {
     expect(isValidISODate('2028-02-29')).toBe(true); // leap year
     expect(isValidISODate('2027-02-29')).toBe(false);
     expect(isValidISODate('2026-13-01')).toBe(false);
+  });
+});
+
+describe('daysBetween', () => {
+  it('counts whole days, including across a clock change and a new year', () => {
+    expect(daysBetween('2026-12-21', '2026-12-21')).toBe(0);
+    expect(daysBetween('2026-03-28', '2026-03-30')).toBe(2); // UK clocks go forward on 29 March
+    expect(daysBetween('2026-12-30', '2027-01-02')).toBe(3);
   });
 });

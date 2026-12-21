@@ -23,7 +23,8 @@ _Coming in the next milestones:_
 - [x] List, filter (subject, topic, error type), edit and delete mistakes, with Undo after a delete
 - [x] Dashboard: your weakest topic, headline totals, and charts for weakest topics, types of mistake and mistakes per week, each with a "Show as a table" version
 - [x] Weekly plan generated from your own data, with tick-offs that are saved (see "How the weekly plan works" below)
-- [ ] Export and import all data as JSON
+- [x] Export and import all data as a JSON backup file. Imports are checked with the same rules as the form (whole marks above 0, no future dates), all or nothing, with a preview before anything is replaced
+- [x] Backup reminder, and a two-step "Delete all data"
 - [x] Sample data for trying it out: clearly labelled fake entries that can be cleared without touching your own
 
 ## How the weekly plan works
@@ -61,7 +62,8 @@ npm run build    # type-check and build the static site into dist/
 ## Privacy
 
 - No accounts, no tracking, no analytics.
-- All data stays in your browser's localStorage.
+- All data stays in your browser's localStorage. **Clearing your browser data deletes it**, so use Data → Download backup regularly.
+- Export makes a file on your own device; nothing is uploaded.
 - The repo contains no exam question text, mark schemes or Edexcel material. Users type their own short descriptions only.
 
 ## Limits

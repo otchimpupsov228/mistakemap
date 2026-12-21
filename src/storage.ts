@@ -6,6 +6,8 @@ import type { AppData, Mistake, MistakeInput, WeeklyPlan } from './types';
 
 const STORAGE_KEY = 'mistakemap:data';
 const BROKEN_KEY = 'mistakemap:data:broken';
+// When you last exported a backup, kept apart from your data so an import doesn't change it.
+const BACKUP_KEY = 'mistakemap:lastBackup';
 
 function emptyData(): AppData {
   return { version: 1, mistakes: [], plan: null };
@@ -134,4 +136,28 @@ export function setPlanItemDone(itemId: string, done: boolean): boolean {
   if (!item) return false;
   item.done = done;
   return saveData(data);
+}
+
+/** Replaces everything with imported data (already checked by parseImport). */
+export function replaceAllData(data: AppData): boolean {
+  return saveData(data);
+}
+
+/** Deletes all MistakeMap data from this browser. */
+export function deleteAllData(): void {
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(BACKUP_KEY);
+}
+
+/** The date ("YYYY-MM-DD") of your last export, or null if you've never exported. */
+export function getLastBackup(): string | null {
+  return localStorage.getItem(BACKUP_KEY);
+}
+
+export function setLastBackup(date: string): void {
+  try {
+    localStorage.setItem(BACKUP_KEY, date);
+  } catch {
+    // Not important enough to bother the user if this fails.
+  }
 }

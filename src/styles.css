@@ -270,8 +270,12 @@ h1[tabindex='-1']:focus {
   .btn-secondary:hover {
     background: var(--bg);
   }
-  .btn-danger-quiet:hover {
+  .btn-danger-quiet:hover,
+  .btn-danger-outline:hover {
     background: var(--danger-soft);
+  }
+  .btn-danger:hover {
+    background: #8f1c13;
   }
   .choice:hover {
     border-color: var(--accent);
@@ -1089,6 +1093,158 @@ fieldset.field {
 .how-it-works > p {
   margin: 0;
   font-size: 0.9rem;
+}
+
+/* ---------- Data screen ---------- */
+.data-card h2 {
+  margin-bottom: var(--space-2);
+}
+
+.data-card > p {
+  margin-top: 0;
+}
+
+/* Hides an element visually but keeps it for screen readers and keyboards. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The hidden file input still gets keyboard focus, so show it on its label-button. */
+.visually-hidden:focus-visible + label {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice p + p {
+  margin-top: var(--space-1);
+}
+
+.notice-title {
+  font-weight: 700;
+}
+
+.notice-last {
+  font-weight: 600;
+}
+
+.notice-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.notice-info {
+  background: var(--accent-soft);
+  border-color: #c9d6f5;
+}
+
+.notice-info .notice-icon {
+  background: var(--accent);
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+
+.notice-warning {
+  background: #fff6e5;
+  border-color: #f5d49a;
+  color: #5c3b00;
+}
+
+.notice-warning .notice-icon {
+  background: #b25e00;
+}
+
+.confirm-box {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+.confirm-box p {
+  margin: 0 0 var(--space-2);
+}
+
+.confirm-box ul,
+.status ul {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-5);
+}
+
+.status ul {
+  width: 100%;
+  margin: 0;
+}
+
+.status p {
+  margin: 0;
+  width: 100%;
+}
+
+.confirm-warning {
+  font-weight: 600;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.confirm-danger {
+  background: var(--danger-soft);
+  border-color: #f4c7c1;
+  color: #7a1a12;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-danger-outline {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: #e7a59d;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#data-message:not(:empty) {
+  margin: 0 0 var(--space-4);
 }
 
 /* ---------- Phone layout ----------
