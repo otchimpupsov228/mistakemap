@@ -19,7 +19,7 @@ using past papers.
 
 _Coming in the next milestones:_
 
-- [ ] Log a mistake (level, subject, paper, topic, question reference, marks lost, error type, note)
+- [x] Log a mistake (level, subject, paper, topic, question reference, marks lost, error type, note, date), with checks: marks lost must be a whole number from 1 to 100, and the date can't be in the future
 - [ ] List, filter, edit and delete mistakes
 - [ ] Dashboard: weakest topics, most common error type, mistakes per week
 - [ ] Weekly plan generated from your own data, with tick-offs

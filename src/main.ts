@@ -1,7 +1,26 @@
 import './styles.css';
+import { startRouter, type Route } from './router';
 import { el } from './ui/dom';
+import { logView } from './views/logView';
+import { placeholderView } from './views/placeholderView';
 
-// The screens the app will have. Each one gets built in a later milestone.
+// Every screen in the app. The ones marked "placeholder" are built in later milestones.
+const ROUTES: Route[] = [
+  {
+    path: '/dashboard',
+    title: 'Dashboard',
+    view: placeholderView('Dashboard', 'Your weakest topics and mistake patterns will appear here.'),
+  },
+  { path: '/log', title: 'Log a mistake', view: logView },
+  {
+    path: '/mistakes',
+    title: 'Mistakes',
+    view: placeholderView('Mistakes', 'A list of everything you have logged will appear here.'),
+  },
+  { path: '/plan', title: 'Weekly plan', view: placeholderView('Weekly plan', 'Your plan for the week will appear here.') },
+  { path: '/data', title: 'Your data', view: placeholderView('Your data', 'Export and import will appear here.') },
+];
+
 const NAV_ITEMS = [
   { href: '#/dashboard', label: 'Dashboard' },
   { href: '#/log', label: 'Log' },
@@ -10,30 +29,18 @@ const NAV_ITEMS = [
   { href: '#/data', label: 'Data' },
 ];
 
-function buildShell(): HTMLElement {
-  const nav = el(
-    'nav',
-    { className: 'nav', attrs: { 'aria-label': 'Main' } },
-    NAV_ITEMS.map((item) => el('a', { text: item.label, attrs: { href: item.href } })),
-  );
+const nav = el(
+  'nav',
+  { className: 'nav', attrs: { 'aria-label': 'Main' } },
+  NAV_ITEMS.map((item) => el('a', { text: item.label, attrs: { href: item.href } })),
+);
 
-  const header = el('header', { className: 'header' }, [
-    el('a', { className: 'brand', text: 'MistakeMap', attrs: { href: '#/dashboard' } }),
-    nav,
-  ]);
+const header = el('header', { className: 'header' }, [
+  el('a', { className: 'brand', text: 'MistakeMap', attrs: { href: '#/dashboard' } }),
+  nav,
+]);
 
-  const main = el('main', { className: 'main', attrs: { id: 'main' } }, [
-    el('section', { className: 'card' }, [
-      el('h1', { text: 'MistakeMap' }),
-      el('p', {
-        className: 'muted',
-        text: 'Track the past-paper mistakes you make, find your weakest topics, and get a weekly plan to fix them.',
-      }),
-      el('p', { text: 'Setup is done. The screens are coming in the next milestones.' }),
-    ]),
-  ]);
+const main = el('main', { className: 'main', attrs: { id: 'main' } });
 
-  return el('div', { className: 'shell' }, [header, main]);
-}
-
-document.querySelector('#app')!.append(buildShell());
+document.querySelector('#app')!.append(header, main);
+startRouter(ROUTES, main, '/dashboard');
