@@ -1,4 +1,4 @@
-import type { AppData, Mistake, MistakeInput } from './types';
+import type { AppData, Mistake, MistakeInput, WeeklyPlan } from './types';
 
 // All data lives in the browser's localStorage under one key, as JSON text.
 // localStorage only stores strings, so we JSON.stringify when saving
@@ -8,7 +8,7 @@ const STORAGE_KEY = 'mistakemap:data';
 const BROKEN_KEY = 'mistakemap:data:broken';
 
 function emptyData(): AppData {
-  return { version: 1, mistakes: [] };
+  return { version: 1, mistakes: [], plan: null };
 }
 
 /** Loads saved data, or returns empty data if there is none yet. */
@@ -19,7 +19,8 @@ export function loadData(): AppData {
   try {
     const data = JSON.parse(text);
     if (data?.version === 1 && Array.isArray(data.mistakes)) {
-      return data as AppData;
+      // Data saved before plans existed has no `plan` key yet.
+      return { version: 1, mistakes: data.mistakes, plan: data.plan ?? null };
     }
   } catch {
     // fall through: the text wasn't valid JSON
@@ -116,5 +117,21 @@ export function addSampleData(samples: MistakeInput[]): boolean {
 export function clearSampleData(): boolean {
   const data = loadData();
   data.mistakes = data.mistakes.filter((m) => !m.isSample);
+  return saveData(data);
+}
+
+/** Saves this week's plan (replacing the old one). */
+export function savePlan(plan: WeeklyPlan): boolean {
+  const data = loadData();
+  data.plan = plan;
+  return saveData(data);
+}
+
+/** Ticks or unticks one plan item. */
+export function setPlanItemDone(itemId: string, done: boolean): boolean {
+  const data = loadData();
+  const item = data.plan?.items.find((i) => i.id === itemId);
+  if (!item) return false;
+  item.done = done;
   return saveData(data);
 }

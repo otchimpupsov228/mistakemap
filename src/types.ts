@@ -27,8 +27,27 @@ export interface Mistake extends MistakeInput {
   isSample?: boolean; // true for the fake demo entries, so they can be cleared on their own
 }
 
+/** One thing to do this week. */
+export interface PlanItem {
+  id: string; // made from the subject and topic, so the same topic keeps the same id
+  kind: 'topic' | 'timed'; // redo a topic, or practise working against the clock
+  subject: Subject;
+  topic?: string; // only for kind 'topic'
+  minutes: number;
+  reason: string; // why it's in the plan, e.g. "Lost 14 marks here, 9 in the last 2 weeks."
+  tip: string; // how to spend the time
+  done: boolean;
+}
+
+/** The plan for one week (Monday to Sunday). */
+export interface WeeklyPlan {
+  weekStart: string; // the Monday, "YYYY-MM-DD"
+  items: PlanItem[];
+}
+
 /** Everything saved in localStorage, under one key. */
 export interface AppData {
   version: 1; // bump this if the format ever changes
   mistakes: Mistake[];
+  plan: WeeklyPlan | null; // null until you make your first plan
 }
