@@ -168,6 +168,7 @@ h1[tabindex='-1']:focus {
 }
 
 .card + .card,
+.status + .plan-list,
 .banner + .card,
 .banner + .dashboard,
 .status + .card,
@@ -954,6 +955,142 @@ fieldset.field {
   }
 }
 
+/* ---------- Weekly plan ---------- */
+.page-subtitle {
+  margin: var(--space-1) 0 0;
+}
+
+.plan-progress-text {
+  margin: 0 0 var(--space-2);
+  font-weight: 600;
+}
+
+/* Progress meter: blue fill on a lighter blue track. */
+.meter {
+  height: 8px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 300ms var(--ease-out);
+}
+
+.plan-list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.plan-item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-item input[type='checkbox'] {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.plan-item-body {
+  min-width: 0;
+}
+
+.plan-item label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  cursor: pointer;
+}
+
+.plan-item-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: color 150ms ease;
+}
+
+.plan-item-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.plan-item p {
+  margin: var(--space-1) 0 0;
+}
+
+.plan-item-reason {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.plan-item-tip {
+  font-size: 0.95rem;
+}
+
+.plan-item-link {
+  margin-top: var(--space-1);
+  padding-left: 0;
+  font-size: 0.9rem;
+}
+
+/* Ticked items fade back and get a line through the title. */
+.plan-item.is-done .plan-item-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.plan-item.is-done .plan-item-tip,
+.plan-item.is-done .plan-item-reason {
+  color: var(--text-muted);
+}
+
+.plan-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.plan-footer p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.how-it-works {
+  margin-top: var(--space-4);
+}
+
+.how-it-works summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.how-it-works ol {
+  margin: var(--space-3) 0;
+  padding-left: var(--space-5);
+}
+
+.how-it-works li + li {
+  margin-top: var(--space-2);
+}
+
+.how-it-works > p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
 /* ---------- Phone layout ----------
    On narrow screens the nav moves to a translucent bar at the bottom,
    where it is easy to reach with a thumb. */
@@ -1035,12 +1172,20 @@ fieldset.field {
 
 /* ---------- Accessibility preferences ---------- */
 
-/* Reduced motion: keep gentle fades, remove movement. */
+/* Reduced motion: keep gentle fades and colour changes, remove movement. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transform: none !important;
+  .btn:active,
+  .choice:active,
+  .nav a:active {
+    transform: none;
+  }
+  .status {
+    @starting-style {
+      transform: none;
+    }
+  }
+  .meter-fill {
+    transition: none;
   }
 }
 

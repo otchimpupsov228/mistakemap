@@ -22,9 +22,21 @@ _Coming in the next milestones:_
 - [x] Log a mistake (level, subject, paper, topic, question reference, marks lost, error type, note, date), with checks: marks lost must be a whole number from 1 to 100, and the date can't be in the future
 - [x] List, filter (subject, topic, error type), edit and delete mistakes, with Undo after a delete
 - [x] Dashboard: your weakest topic, headline totals, and charts for weakest topics, types of mistake and mistakes per week, each with a "Show as a table" version
-- [ ] Weekly plan generated from your own data, with tick-offs
+- [x] Weekly plan generated from your own data, with tick-offs that are saved (see "How the weekly plan works" below)
 - [ ] Export and import all data as JSON
 - [x] Sample data for trying it out: clearly labelled fake entries that can be cleared without touching your own
+
+## How the weekly plan works
+
+The plan is rule-based (no AI, no randomness), so the same mistakes always give the same plan:
+
+1. Mistakes are grouped by subject and topic.
+2. Each topic scores the marks lost there. Marks from the last 14 days count double, so recent problems come first.
+3. The 3 highest-scoring topics go in the plan: 20 minutes each, or 30 if more than half of that topic's mistakes were "didn't understand".
+4. If "ran out of time" is your most common mistake, a 30-minute timed practice is added.
+5. Each item says why it was picked and gives a tip that matches that topic's most common type of mistake.
+
+Remaking the plan during the week keeps the ticks on topics that are still in it.
 
 ## How to run it
 

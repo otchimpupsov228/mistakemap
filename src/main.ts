@@ -5,6 +5,7 @@ import { dashboardView } from './views/dashboardView';
 import { editView } from './views/editView';
 import { listView } from './views/listView';
 import { logView } from './views/logView';
+import { planView } from './views/planView';
 import { placeholderView } from './views/placeholderView';
 
 // Every screen in the app. The ones marked "placeholder" are built in later milestones.
@@ -13,7 +14,7 @@ const ROUTES: Route[] = [
   { path: '/log', title: 'Log a mistake', view: logView },
   { path: '/mistakes', title: 'Mistakes', view: listView },
   { path: '/edit/:id', title: 'Edit mistake', view: editView, navPath: '/mistakes' },
-  { path: '/plan', title: 'Weekly plan', view: placeholderView('Weekly plan', 'Your plan for the week will appear here.') },
+  { path: '/plan', title: 'Weekly plan', view: planView },
   { path: '/data', title: 'Your data', view: placeholderView('Your data', 'Export and import will appear here.') },
 ];
 
