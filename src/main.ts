@@ -1,6 +1,7 @@
 import './styles.css';
 import { startRouter, type Route } from './router';
 import { el } from './ui/dom';
+import { dashboardView } from './views/dashboardView';
 import { editView } from './views/editView';
 import { listView } from './views/listView';
 import { logView } from './views/logView';
@@ -8,11 +9,7 @@ import { placeholderView } from './views/placeholderView';
 
 // Every screen in the app. The ones marked "placeholder" are built in later milestones.
 const ROUTES: Route[] = [
-  {
-    path: '/dashboard',
-    title: 'Dashboard',
-    view: placeholderView('Dashboard', 'Your weakest topics and mistake patterns will appear here.'),
-  },
+  { path: '/dashboard', title: 'Dashboard', view: dashboardView },
   { path: '/log', title: 'Log a mistake', view: logView },
   { path: '/mistakes', title: 'Mistakes', view: listView },
   { path: '/edit/:id', title: 'Edit mistake', view: editView, navPath: '/mistakes' },

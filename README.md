@@ -21,7 +21,7 @@ _Coming in the next milestones:_
 
 - [x] Log a mistake (level, subject, paper, topic, question reference, marks lost, error type, note, date), with checks: marks lost must be a whole number from 1 to 100, and the date can't be in the future
 - [x] List, filter (subject, topic, error type), edit and delete mistakes, with Undo after a delete
-- [ ] Dashboard: weakest topics, most common error type, mistakes per week
+- [x] Dashboard: your weakest topic, headline totals, and charts for weakest topics, types of mistake and mistakes per week, each with a "Show as a table" version
 - [ ] Weekly plan generated from your own data, with tick-offs
 - [ ] Export and import all data as JSON
 - [x] Sample data for trying it out: clearly labelled fake entries that can be cleared without touching your own
@@ -43,6 +43,7 @@ npm run build    # type-check and build the static site into dist/
 | --- | --- |
 | Vite + TypeScript (no framework) | Fast dev server, simple build, types catch mistakes early. Plain TypeScript keeps the code small and easy to explain. |
 | localStorage only | No accounts, no server, no personal data leaves your device. |
+| Chart.js | Small, well-known chart library. Only the bar-chart parts are loaded, to keep the app light. |
 | Vitest | Test runner made by the Vite team, so it needs no extra setup. |
 
 ## Privacy

@@ -2,8 +2,12 @@
 // screen. Changing the hash doesn't reload the page, and it works on any
 // static host with no server setup, which is perfect for Cloudflare Pages.
 
-/** A screen draws itself into the container. `params` holds parts like :id from the path. */
-export type View = (container: HTMLElement, params: Record<string, string>) => void;
+/**
+ * A screen draws itself into the container. `params` holds parts like :id from the path.
+ * It may return a cleanup function, which runs when you leave the screen
+ * (the dashboard uses this to remove its charts properly).
+ */
+export type View = (container: HTMLElement, params: Record<string, string>) => void | (() => void);
 
 export interface Route {
   path: string; // e.g. '/log', or '/edit/:id' where :id can be anything
@@ -31,6 +35,8 @@ export function matchPath(pattern: string, path: string): Record<string, string>
 }
 
 export function startRouter(routes: Route[], container: HTMLElement, defaultPath: string): void {
+  let cleanup: void | (() => void);
+
   function show(): void {
     const path = location.hash.slice(1); // '#/log' -> '/log'
 
@@ -49,8 +55,9 @@ export function startRouter(routes: Route[], container: HTMLElement, defaultPath
     }
 
     document.title = `${route.title} · MistakeMap`;
+    if (cleanup) cleanup(); // let the old screen tidy up
     container.replaceChildren(); // clear the old screen
-    route.view(container, params);
+    cleanup = route.view(container, params);
 
     // Highlight the current link in the nav (aria-current also tells screen readers).
     const navHref = `#${route.navPath ?? route.path}`;

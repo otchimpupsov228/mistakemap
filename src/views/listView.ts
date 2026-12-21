@@ -1,24 +1,23 @@
-import { formatDate, todayISO } from '../logic/dates';
+import { formatDate } from '../logic/dates';
 import { filterMistakes, NO_FILTERS, sortNewestFirst, topicOptions, totalMarks, type Filters } from '../logic/filters';
-import { makeSampleMistakes } from '../logic/sampleData';
 import { ERROR_TYPE_LABELS, ERROR_TYPES, SUBJECT_LABELS, SUBJECTS } from '../options';
 import type { View } from '../router';
-import {
-  addSampleData,
-  clearSampleData,
-  deleteMistake,
-  hasSampleData,
-  loadData,
-  restoreMistake,
-} from '../storage';
+import { deleteMistake, loadData, restoreMistake } from '../storage';
 import type { Mistake } from '../types';
 import { el } from '../ui/dom';
+import { loadSampleButton, sampleBanner } from '../ui/sample';
 
 // The Mistakes screen: filter, edit and delete what you've logged.
 
 // Kept outside the view so your filters are still set when you come back
 // from editing a mistake.
 let filters: Filters = { ...NO_FILTERS };
+
+/** Opens the Mistakes screen with some filters already set (used by the dashboard). */
+export function showMistakesFor(newFilters: Partial<Filters>): void {
+  filters = { ...NO_FILTERS, ...newFilters };
+  location.hash = '#/mistakes';
+}
 
 // The last deleted mistake, so it can be put back with Undo.
 let lastDeleted: { mistake: Mistake; index: number } | null = null;
@@ -34,7 +33,7 @@ export const listView: View = (container) => {
         all.length > 0 && el('a', { className: 'btn btn-primary btn-small', text: 'Log a mistake', attrs: { href: '#/log' } }),
       ]),
       undoMessage(render),
-      hasSampleData() && sampleBanner(render),
+      sampleBanner(() => render('h1')),
       all.length === 0 ? emptyState(render) : listSection(all, render),
     ];
     // Drop the parts that aren't shown right now (null or false).
@@ -169,26 +168,6 @@ function undoMessage(render: (focus?: string) => void): HTMLElement | null {
   ]);
 }
 
-function sampleBanner(render: (focus?: string) => void): HTMLElement {
-  return el('div', { className: 'banner', attrs: { role: 'note' } }, [
-    el('p', {}, [
-      el('strong', { text: 'Sample data is loaded. ' }),
-      'These entries are made up and marked "Sample". Your own entries are never touched.',
-    ]),
-    el('button', {
-      className: 'btn btn-secondary btn-small',
-      text: 'Clear sample data',
-      attrs: { type: 'button' },
-      on: {
-        click: () => {
-          clearSampleData();
-          render('h1');
-        },
-      },
-    }),
-  ]);
-}
-
 function emptyState(render: (focus?: string) => void): HTMLElement {
   return el('section', { className: 'card empty-state' }, [
     el('h2', { text: 'No mistakes logged yet' }),
@@ -198,17 +177,7 @@ function emptyState(render: (focus?: string) => void): HTMLElement {
     }),
     el('div', { className: 'empty-actions' }, [
       el('a', { className: 'btn btn-primary', text: 'Log your first mistake', attrs: { href: '#/log' } }),
-      el('button', {
-        className: 'btn btn-secondary',
-        text: 'Try it with sample data',
-        attrs: { type: 'button' },
-        on: {
-          click: () => {
-            addSampleData(makeSampleMistakes(todayISO()));
-            render('h1');
-          },
-        },
-      }),
+      loadSampleButton(() => render('h1')),
     ]),
   ]);
 }

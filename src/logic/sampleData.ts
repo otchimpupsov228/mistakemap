@@ -8,7 +8,7 @@ import { addDays } from './dates';
 type SampleRow = [daysAgo: number, level: Level, subject: Subject, topic: string, marksLost: number, errorType: ErrorType];
 
 const ROWS: SampleRow[] = [
-  [1, 'A-Level', 'maths', 'Integration', 4, 'misunderstood'],
+  [0, 'A-Level', 'maths', 'Integration', 4, 'misunderstood'], // today, so "this week" is never empty
   [1, 'A-Level', 'maths', 'Integration', 2, 'careless'],
   [3, 'A-Level', 'maths', 'Trigonometry', 3, 'forgot'],
   [5, 'A-Level', 'physics', 'Circuits', 2, 'careless'],

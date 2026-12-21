@@ -38,3 +38,9 @@ export function formatDate(isoDate: string): string {
     year: 'numeric',
   });
 }
+
+/** A short date for chart labels, e.g. "7 Dec". */
+export function formatDayMonth(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}

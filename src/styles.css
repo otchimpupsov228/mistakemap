@@ -14,15 +14,21 @@
   --danger: #b42318;
   --danger-soft: #fdecea;
 
-  /* One soft colour per error type: tags now, charts later. */
-  --careless-bg: #fff4e0;
-  --careless-text: #8a4b00;
-  --forgot-bg: #f0ebfd;
-  --forgot-text: #5b3cc4;
-  --misunderstood-bg: #fdebee;
-  --misunderstood-text: #a3253b;
-  --time-bg: #e3f4f4;
-  --time-text: #0f6466;
+  /* One colour per error type, used for tags AND charts so a type always
+     looks the same. The fills are the first four slots of a palette that was
+     checked for colour-blind safety; the soft/text pairs pass 4.5:1 contrast. */
+  --careless-fill: #257de0;
+  --careless-bg: #e8f1fc;
+  --careless-text: #1b5fae;
+  --forgot-fill: #f47230;
+  --forgot-bg: #fdeee6;
+  --forgot-text: #a3430f;
+  --misunderstood-fill: #00b894;
+  --misunderstood-bg: #e0f5ef;
+  --misunderstood-text: #00695a;
+  --time-fill: #f2a600;
+  --time-bg: #fdf3da;
+  --time-text: #7a5300;
 
   --radius: 14px;
   --radius-small: 8px;
@@ -163,6 +169,7 @@ h1[tabindex='-1']:focus {
 
 .card + .card,
 .banner + .card,
+.banner + .dashboard,
 .status + .card,
 .status + .banner {
   margin-top: var(--space-4);
@@ -658,6 +665,293 @@ fieldset.field {
   background: transparent;
   color: var(--text-muted);
   border: 1px dashed var(--border-strong);
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.inline-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.inline-filter label {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.inline-filter select {
+  width: auto;
+  min-width: 170px;
+}
+
+/* The one thing to act on: big and first. */
+.hero {
+  padding: var(--space-6) var(--space-5);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(47, 95, 208, 0.08), transparent 55%),
+    var(--surface);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.hero-topic {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.hero .muted {
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Three headline numbers. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.tile {
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.tile p {
+  margin: 0;
+}
+
+.tile-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.tile-value {
+  font-size: 2rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.tile-detail {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.chart-card h2 {
+  margin-bottom: 2px;
+}
+
+.chart-subtitle {
+  margin: 0 0 var(--space-4);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* The canvas fills this box; the box's height includes the axis labels. */
+.chart-box {
+  position: relative;
+  width: 100%;
+}
+
+/* One bar split into parts (types of mistake). 2px white gaps separate the parts. */
+.segbar {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+}
+
+.segbar-part {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex-basis: 0;
+  padding-left: var(--space-2);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0b0b0b; /* near-black reads best on orange, aqua and yellow */
+}
+
+.segbar-label {
+  white-space: nowrap;
+}
+
+.seg-careless {
+  background: var(--careless-fill);
+  color: #fff; /* white reads best on blue */
+}
+.seg-forgot {
+  background: var(--forgot-fill);
+}
+.seg-misunderstood {
+  background: var(--misunderstood-fill);
+}
+.seg-time {
+  background: var(--time-fill);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "Show as a table": the same numbers for screen readers and anyone who prefers them. */
+.table-view {
+  margin-top: var(--space-4);
+  font-size: 0.9rem;
+}
+
+.table-view summary {
+  width: fit-content;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.table-view table {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+}
+
+.table-view th,
+.table-view td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-view th {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.table-view td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* First visit: a short "how it works". */
+.welcome {
+  padding: var(--space-6);
+}
+
+.welcome > .muted {
+  max-width: 52ch;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-5) 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--bg);
+  border-radius: var(--radius-small);
+  counter-increment: step;
+}
+
+.steps strong::before {
+  content: counter(step) '. ';
+  color: var(--accent);
+}
+
+.welcome .empty-actions {
+  justify-content: flex-start;
+}
+
+@media (max-width: 640px) {
+  .page-header {
+    flex-wrap: wrap;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .tile {
+    padding: var(--space-3);
+  }
+
+  .tile-value {
+    font-size: 1.5rem;
+  }
+
+  .tile-label,
+  .tile-detail {
+    font-size: 0.75rem;
+  }
+
+  .hero {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    padding: var(--space-5) var(--space-4);
+  }
 }
 
 /* ---------- Phone layout ----------
