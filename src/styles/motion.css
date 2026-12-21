@@ -98,6 +98,19 @@
     animation: focus-in 800ms var(--ease-out) 150ms both;
   }
 
+  /* The three headline numbers come into focus together, already showing
+     their final values, so they never disagree with the charts. */
+  @keyframes number-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+
+  .tile-value {
+    animation: number-in 450ms var(--ease-out) both;
+  }
+
   /* The hero's colour glow brightens as the card arrives. */
   @keyframes glow-in {
     from {

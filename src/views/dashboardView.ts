@@ -16,7 +16,6 @@ import { loadData } from '../storage';
 import type { Mistake, Subject } from '../types';
 import { BAR_STYLE, categoryAxis, createBarChart, TOOLTIP_STYLE, valueAxis } from '../ui/charts';
 import { el } from '../ui/dom';
-import { countUp } from '../ui/motion';
 import { loadSampleButton, sampleBanner } from '../ui/sample';
 import { showMistakesFor } from './listView';
 
@@ -159,11 +158,12 @@ function statTiles(mistakes: Mistake[]): HTMLElement {
 }
 
 function tile(label: string, value: number, detail?: string): HTMLElement {
-  const valueNode = el('p', { className: 'tile-value' });
-  countUp(valueNode, value); // the number counts up from 0
+  // The real number is shown from the start, so the tiles always agree with
+  // the charts (and screen readers only ever read the final value). The motion
+  // in motion.css only fades it into focus; the digits never change.
   return el('div', { className: 'tile' }, [
     el('p', { className: 'tile-label', text: label }),
-    valueNode,
+    el('p', { className: 'tile-value', text: String(value) }),
     detail && el('p', { className: 'tile-detail', text: detail }),
   ]);
 }
