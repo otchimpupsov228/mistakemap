@@ -113,7 +113,7 @@ lets the page load its own files.
 
 Takes about 5 minutes. You don't need an account, and nothing you type leaves your browser.
 
-1. **Try it with sample data.** Open the app and press **Load sample data**. Look at the Dashboard: can you tell what your weakest topic is within a few seconds?
+1. **Try it with sample data.** Open the app and press **Try it with sample data**. Look at the Dashboard: can you tell what your weakest topic is within a few seconds?
 2. **Follow the plan.** Press **Plan my week**, then **Make my plan**. Read why each topic was picked. Tick one off and refresh the page; it should stay ticked.
 3. **Log a real mistake.** Go to **Log** and add one from a paper you've done recently (just a short description in your own words). Try breaking it: 0 marks, 2.5 marks, or a date in the future should all be refused.
 4. **Find, edit and delete.** On **Mistakes**, filter by subject or topic, edit an entry, delete one and press **Undo**.
