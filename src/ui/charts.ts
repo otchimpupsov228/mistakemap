@@ -27,7 +27,7 @@ Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 export const CHART_COLORS = {
   series: '#257de0', // the single series colour (validated palette, slot 1)
   ink: '#1c2430', // values printed on the chart
-  inkMuted: '#5a6573', // axis labels
+  inkMuted: '#636366', // axis labels
   grid: '#e7e7e7', // hairline gridlines
   axis: '#c2c2c2', // the baseline
 };

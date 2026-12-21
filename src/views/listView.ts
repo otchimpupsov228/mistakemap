@@ -133,7 +133,7 @@ function mistakeCard(m: Mistake, render: (focus?: string) => void): HTMLElement 
     m.note && el('p', { className: 'mistake-note', text: m.note }),
     el('div', { className: 'mistake-actions' }, [
       el('a', {
-        className: 'btn btn-secondary btn-small',
+        className: 'btn btn-quiet btn-small',
         text: 'Edit',
         attrs: { href: `#/edit/${encodeURIComponent(m.id)}`, 'aria-label': `Edit ${m.questionRef}` },
       }),

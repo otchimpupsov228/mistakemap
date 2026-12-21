@@ -11,8 +11,8 @@ export function sampleBanner(onChange: () => void): HTMLElement | null {
   if (!hasSampleData()) return null;
   return el('div', { className: 'banner', attrs: { role: 'note' } }, [
     el('p', {}, [
-      el('strong', { text: 'Sample data is loaded. ' }),
-      'These entries are made up and marked "Sample". Your own entries are never touched.',
+      el('strong', { text: 'Sample data' }),
+      ' · made-up entries marked "Sample". Your own entries are never touched.',
     ]),
     el('button', {
       className: 'btn btn-secondary btn-small',

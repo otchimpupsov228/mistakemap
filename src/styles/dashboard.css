@@ -21,43 +21,76 @@
 .inline-filter select {
   width: auto;
   min-width: 170px;
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
 }
 
-/* The one thing to act on: big and first. */
+/* The one thing to act on: a dark card, big and first, so the eye lands here.
+   Two soft colour glows (decoration only) sit behind the text. */
 .hero {
-  padding: var(--space-6) var(--space-5);
+  padding: var(--space-7) var(--space-6);
+  color: #f5f5f7;
   background:
-    radial-gradient(circle at 100% 0%, rgba(47, 95, 208, 0.08), transparent 55%),
-    var(--surface);
+    radial-gradient(90% 120% at 100% 0%, rgba(41, 151, 255, 0.4), transparent 55%),
+    radial-gradient(70% 110% at 0% 100%, rgba(0, 184, 148, 0.22), transparent 60%),
+    var(--ink);
+  border: 0;
 }
 
 .eyebrow {
-  margin: 0 0 var(--space-1);
+  margin: 0 0 var(--space-2);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 650;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--accent);
+}
+
+.hero .eyebrow {
+  color: #7cc0ff; /* 9:1 on the dark card */
 }
 
 .hero-topic {
   margin: 0 0 var(--space-2);
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.04em;
   overflow-wrap: anywhere;
 }
 
 .hero .muted {
   margin: 0;
+  font-size: 1.05rem;
+  color: #b4b4ba; /* 8:1 on the dark card */
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+/* On the dark card: a white main button and a see-through second one. */
+.hero .btn-primary {
+  background: #fff;
+  color: var(--ink);
+}
+
+.hero .btn-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.hero :focus-visible {
+  outline-color: #fff;
 }
 
 /* Three headline numbers. */
@@ -68,9 +101,12 @@
 }
 
 .tile {
-  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-5);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(0, 0, 0, 0.04);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }
@@ -81,14 +117,16 @@
 
 .tile-label {
   font-size: 0.875rem;
+  font-weight: 550;
   color: var(--text-muted);
 }
 
 .tile-value {
-  font-size: 2rem;
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
 }
 
 .tile-detail {
@@ -97,7 +135,7 @@
 }
 
 .chart-card h2 {
-  margin-bottom: 2px;
+  margin-bottom: var(--space-1);
 }
 
 .chart-subtitle {
@@ -116,7 +154,7 @@
 .segbar {
   display: flex;
   gap: 2px;
-  height: 28px;
+  height: 36px;
 }
 
 .segbar-part {
@@ -125,7 +163,7 @@
   min-width: 0;
   flex-basis: 0;
   padding-left: var(--space-2);
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 600;
   color: #0b0b0b; /* near-black reads best on orange, aqua and yellow */
@@ -213,11 +251,17 @@
 
 /* First visit: a short "how it works". */
 .welcome {
-  padding: var(--space-6);
+  padding: var(--space-7) var(--space-6);
+}
+
+.welcome h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  letter-spacing: -0.04em;
 }
 
 .welcome > .muted {
-  max-width: 52ch;
+  max-width: 48ch;
+  font-size: 1.1rem;
 }
 
 .steps {
@@ -234,15 +278,28 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-4);
+  padding: var(--space-5);
   background: var(--bg);
-  border-radius: var(--radius-small);
+  border-radius: 18px;
   counter-increment: step;
 }
 
-.steps strong::before {
-  content: counter(step) '. ';
-  color: var(--accent);
+/* The step number in a blue circle. */
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.steps strong {
+  font-size: 1.05rem;
 }
 
 .welcome .empty-actions {
@@ -264,7 +321,7 @@
   }
 
   .tile-value {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
   }
 
   .tile-label,
@@ -273,7 +330,7 @@
   }
 
   .hero {
-    padding: var(--space-5) var(--space-4);
+    padding: var(--space-6) var(--space-5);
   }
 
   .steps {
@@ -281,6 +338,6 @@
   }
 
   .welcome {
-    padding: var(--space-5) var(--space-4);
+    padding: var(--space-6) var(--space-5);
   }
 }

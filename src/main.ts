@@ -2,6 +2,7 @@ import './styles/index.css';
 import { startRouter, type Route } from './router';
 import { storageWorks } from './storage';
 import { el } from './ui/dom';
+import { icon, type IconName } from './ui/icons';
 import { dashboardView } from './views/dashboardView';
 import { dataView } from './views/dataView';
 import { editView } from './views/editView';
@@ -19,22 +20,27 @@ const ROUTES: Route[] = [
   { path: '/data', title: 'Your data', view: dataView },
 ];
 
-const NAV_ITEMS = [
-  { href: '#/dashboard', label: 'Dashboard' },
-  { href: '#/log', label: 'Log' },
-  { href: '#/mistakes', label: 'Mistakes' },
-  { href: '#/plan', label: 'Plan' },
-  { href: '#/data', label: 'Data' },
+const NAV_ITEMS: { href: string; label: string; icon: IconName }[] = [
+  { href: '#/dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { href: '#/log', label: 'Log', icon: 'log' },
+  { href: '#/mistakes', label: 'Mistakes', icon: 'mistakes' },
+  { href: '#/plan', label: 'Plan', icon: 'plan' },
+  { href: '#/data', label: 'Data', icon: 'data' },
 ];
 
 const nav = el(
   'nav',
   { className: 'nav', attrs: { 'aria-label': 'Main' } },
-  NAV_ITEMS.map((item) => el('a', { text: item.label, attrs: { href: item.href } })),
+  // The icons only show on phones, in the bottom tab bar.
+  NAV_ITEMS.map((item) => el('a', { attrs: { href: item.href } }, [icon(item.icon), el('span', { text: item.label })])),
 );
 
 const header = el('header', { className: 'header' }, [
-  el('a', { className: 'brand', text: 'MistakeMap', attrs: { href: '#/dashboard' } }),
+  el('a', { className: 'brand', attrs: { href: '#/dashboard' } }, [
+    // The same map-pin mark as the favicon. Empty alt: the text next to it is the name.
+    el('img', { className: 'brand-mark', attrs: { src: '/favicon.svg', alt: '', width: '28', height: '28' } }),
+    'MistakeMap',
+  ]),
   nav,
 ]);
 

@@ -4,13 +4,15 @@
 }
 
 .plan-progress-text {
-  margin: 0 0 var(--space-2);
-  font-weight: 600;
+  margin: 0 0 var(--space-3);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 /* Progress meter: blue fill on a lighter blue track. */
 .meter {
-  height: 8px;
+  height: 12px;
   background: var(--accent-soft);
   border-radius: 999px;
   overflow: hidden;
@@ -31,18 +33,46 @@
 
 .plan-item {
   display: flex;
-  gap: var(--space-3);
-  padding: var(--space-4) 0;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
   border-bottom: 1px solid var(--border);
 }
 
+.plan-item-body {
+  transition: opacity 200ms ease;
+}
+
+.plan-item:last-child {
+  border-bottom: 0;
+}
+
+/* A round check-off, like a reminders app. It's still a real checkbox,
+   just drawn by us: an empty ring, then a filled blue circle with a tick. */
 .plan-item input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  margin: 2px 0 0;
-  accent-color: var(--accent);
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid #8e8e93; /* 3.3:1 against white, so the empty circle is easy to see */
+  border-radius: 50%;
+  background: var(--surface) center / 15px no-repeat;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.plan-item input[type='checkbox']:checked {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
+}
+
+.plan-item input[type='checkbox']:active {
+  transform: scale(0.9);
 }
 
 .plan-item-body {
@@ -58,8 +88,9 @@
 }
 
 .plan-item-title {
-  font-weight: 600;
-  font-size: 1.05rem;
+  font-weight: 650;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
   transition: color 150ms ease;
 }
 
@@ -88,6 +119,10 @@
 }
 
 /* Ticked items fade back and get a line through the title. */
+.plan-item.is-done .plan-item-body {
+  opacity: 0.6;
+}
+
 .plan-item.is-done .plan-item-title {
   color: var(--text-muted);
   text-decoration: line-through;

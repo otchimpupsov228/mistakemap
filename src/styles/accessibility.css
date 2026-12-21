@@ -4,7 +4,8 @@
 @media (prefers-reduced-motion: reduce) {
   .btn:active,
   .choice:active,
-  .nav a:active {
+  .nav a:active,
+  .plan-item input[type='checkbox']:active {
     transform: none;
   }
   .status {

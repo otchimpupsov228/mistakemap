@@ -1,17 +1,18 @@
 /* ---------- Buttons ----------
-   Every button shrinks slightly the moment it's pressed, so the app
-   feels like it heard you. */
+   Pill-shaped. Every button shrinks slightly the moment it's pressed, so the
+   app feels like it heard you. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px; /* comfortable to tap */
-  padding: var(--space-2) var(--space-5);
+  padding: var(--space-2) 22px;
   font: inherit;
+  font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  border-radius: var(--radius-small);
+  border-radius: 999px;
   border: 1px solid transparent;
   cursor: pointer;
   transition:
@@ -29,10 +30,15 @@
   color: #fff;
 }
 
+/* Secondary and quiet buttons are grey fills, not outlines. */
 .btn-secondary {
-  background: var(--surface);
+  background: var(--fill-strong);
   color: var(--text);
-  border-color: var(--border-strong);
+}
+
+.btn-quiet {
+  background: var(--fill);
+  color: var(--text);
 }
 
 .btn-danger-quiet {
@@ -41,9 +47,9 @@
 }
 
 .btn-small {
-  min-height: 36px;
-  padding: var(--space-1) var(--space-3);
-  font-size: 0.9rem;
+  min-height: 34px;
+  padding: var(--space-1) var(--space-4);
+  font-size: 0.875rem;
 }
 
 /* A button that looks like a link (for small inline actions like Undo). */
@@ -63,22 +69,22 @@
 /* Hover effects only on devices with a real mouse. On phones a tap would
    leave the hover style "stuck". */
 @media (hover: hover) and (pointer: fine) {
-  .nav a:hover {
-    background: var(--accent-soft);
-    color: var(--accent);
+  .nav a:not([aria-current='page']):hover {
+    color: var(--text);
   }
   .btn-primary:hover {
     background: var(--accent-hover);
   }
-  .btn-secondary:hover {
-    background: var(--bg);
+  .btn-secondary:hover,
+  .btn-quiet:hover {
+    background: #dcdce1;
   }
   .btn-danger-quiet:hover,
   .btn-danger-outline:hover {
     background: var(--danger-soft);
   }
   .btn-danger:hover {
-    background: #8f1c13;
+    background: #9e1b15;
   }
   .choice:hover {
     border-color: var(--accent);
