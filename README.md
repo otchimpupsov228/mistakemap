@@ -56,18 +56,17 @@ on a phone that's on the same Wi-Fi.
 
 ### Deploying
 
-The live site is on **Cloudflare Pages**, connected to this GitHub repo, so every push to `main`
-rebuilds it automatically. The settings are:
+The live site runs on **Cloudflare Workers** (static assets only), connected to this GitHub repo,
+so every push to `main` rebuilds it automatically. Cloudflare runs:
 
-| Setting | Value |
+| Step | Command |
 | --- | --- |
-| Framework preset | None |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node version | from `.node-version` (22.16.0) |
+| Build | `npm run build` (Node version from `.node-version`) |
+| Deploy | `npx wrangler deploy`, using the settings in `wrangler.jsonc` |
 
-There's no server and no environment secrets: it's a static site. `public/_headers` adds security
-headers, including a strict Content Security Policy that only lets the page load its own files.
+There's no server code and no environment secrets: Cloudflare only serves the files in `dist/`.
+`public/_headers` adds security headers, including a strict Content Security Policy that only
+lets the page load its own files.
 
 ### Where things are
 

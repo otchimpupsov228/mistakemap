@@ -1,0 +1,18 @@
+// Cloudflare deploy settings. MistakeMap is a static site: Cloudflare only serves
+// the files in dist/. There is no server code and there are no secrets.
+// Having this file stops Cloudflare's auto-setup from changing the project on every deploy.
+{
+  "name": "mistakemap",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    // The folder `npm run build` creates. public/_headers is copied in here and
+    // adds the security headers.
+    "directory": "./dist",
+    // Any unknown address shows the app (it uses #/ links for its screens).
+    "not_found_handling": "single-page-application"
+  },
+  // Serve the site at the *.workers.dev address.
+  "workers_dev": true,
+  // No extra preview links for other branches.
+  "preview_urls": false
+}
