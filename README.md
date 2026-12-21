@@ -134,7 +134,8 @@ When you're done, **Data → Delete all data** removes everything.
 
 Claude Code (an AI coding assistant) helped write parts of the code in this repo, and helped
 check it in the browser. I decided what the app does, reviewed every change, and I understand
-and can explain how each part works.
+and can explain how each part works. All of the code, including the parts Claude Code helped
+with, was written during the Cosmo Hacks build window (19 December 2026 to 18 January 2027).
 
 The app itself does **not** use AI: the weekly plan comes from the fixed rules described above.
 
