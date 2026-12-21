@@ -69,7 +69,7 @@
   .field-row,
   .cards .choices,
   .filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .form-actions .btn {
@@ -78,7 +78,7 @@
 
   /* Edit/Delete move under the entry on phones. */
   .mistake {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .mistake-actions {
