@@ -26,5 +26,5 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 
-# Claude Code local settings (may contain personal paths)
-.claude/settings.local.json
+# Claude Code local files (may contain personal paths)
+.claude/
