@@ -1,5 +1,5 @@
 /* ---------- Phone layout ----------
-   On narrow screens the nav moves to a translucent bar at the bottom,
+   On narrow screens the nav moves to a solid bar at the bottom,
    where it is easy to reach with a thumb. */
 @media (max-width: 640px) {
   /* The header must not use backdrop-filter here: it would trap the fixed
@@ -25,9 +25,9 @@
     padding: var(--space-1) calc(var(--space-1) + env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px)
       calc(var(--space-1) + env(safe-area-inset-left, 0px));
     gap: 0;
-    background: rgba(20, 20, 26, 0.86);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    /* Solid, not see-through: text scrolling behind the bar must never show
+       through it. Labels on it: grey 7.2:1, current tab (blue) 7.5:1. */
+    background: #14141a;
     border-top: 1px solid var(--hairline);
     border-radius: 0;
   }
@@ -57,8 +57,9 @@
   .main {
     padding: var(--space-2) calc(var(--space-4) + env(safe-area-inset-right, 0px)) 0
       calc(var(--space-4) + env(safe-area-inset-left, 0px));
-    /* leave room so the bottom nav never covers content */
-    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + var(--space-4));
+    /* Leave room so the last card scrolls fully clear of the bottom nav and
+       the phone's home-indicator area (safe-area-inset-bottom). */
+    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + var(--space-6));
   }
 
   .card {
