@@ -26,21 +26,23 @@
   font: inherit;
   font-size: 0.9rem;
   color: var(--text);
-  background: var(--surface);
+  background: var(--fill);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
 }
 
-/* The one thing to act on: a dark card, big and first, so the eye lands here.
-   Two soft colour glows (decoration only) sit behind the text. */
+/* The one thing to act on: the brightest card on the page, so the eye lands
+   here. Two colour glows (decoration only) sit behind the text. */
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: var(--space-7) var(--space-6);
-  color: #f5f5f7;
+  color: #ffffff;
   background:
-    radial-gradient(90% 120% at 100% 0%, rgba(41, 151, 255, 0.4), transparent 55%),
-    radial-gradient(70% 110% at 0% 100%, rgba(0, 184, 148, 0.22), transparent 60%),
+    radial-gradient(80% 120% at 100% 0%, rgba(59, 108, 255, 0.55), transparent 60%),
+    radial-gradient(70% 120% at 0% 100%, rgba(139, 92, 246, 0.45), transparent 60%),
     var(--ink);
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .eyebrow {
@@ -53,7 +55,7 @@
 }
 
 .hero .eyebrow {
-  color: #7cc0ff; /* 9:1 on the dark card */
+  color: #9cc8ff; /* 5.8:1 even on the brightest part of the glow */
 }
 
 .hero-topic {
@@ -68,7 +70,7 @@
 .hero .muted {
   margin: 0;
   font-size: 1.05rem;
-  color: #b4b4ba; /* 8:1 on the dark card */
+  color: #c9c9d6; /* 6.1:1 even on the brightest part of the glow */
 }
 
 .hero-actions {
@@ -81,7 +83,7 @@
 /* On the dark card: a white main button and a see-through second one. */
 .hero .btn-primary {
   background: #fff;
-  color: var(--ink);
+  color: #101016;
 }
 
 .hero .btn-secondary {
@@ -106,7 +108,7 @@
   gap: 2px;
   padding: var(--space-5);
   background: var(--surface);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }
@@ -166,7 +168,7 @@
   border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #0b0b0b; /* near-black reads best on orange, aqua and yellow */
+  color: #0b0b0b; /* near-black reads best on all four dark-mode fills (5.7:1 or more) */
 }
 
 .segbar-label {
@@ -175,7 +177,6 @@
 
 .seg-careless {
   background: var(--careless-fill);
-  color: #fff; /* white reads best on blue */
 }
 .seg-forgot {
   background: var(--forgot-fill);
@@ -293,7 +294,7 @@
   height: 32px;
   margin-bottom: var(--space-2);
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
   font-weight: 700;
 }

@@ -63,31 +63,33 @@
   color: #fff;
 }
 
+
 .notice-info {
   background: var(--accent-soft);
-  border-color: #c9d6f5;
+  border-color: rgba(90, 169, 255, 0.3);
 }
 
 .notice-info .notice-icon {
-  background: var(--accent);
+  background: var(--accent-strong);
   font-style: italic;
   font-family: Georgia, serif;
 }
 
 .notice-warning {
-  background: #fff6e5;
-  border-color: #f5d49a;
-  color: #5c3b00;
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
 }
 
 .notice-warning .notice-icon {
-  background: #b25e00;
+  background: var(--warning-icon);
+  color: #1c1c22;
 }
 
 .confirm-box {
   margin-top: var(--space-4);
   padding: var(--space-4);
-  background: var(--bg);
+  background: var(--fill);
   border: 1px solid var(--border);
   border-radius: var(--radius-small);
 }
@@ -125,19 +127,19 @@
 
 .confirm-danger {
   background: var(--danger-soft);
-  border-color: #f4c7c1;
-  color: #7a1a12;
+  border-color: rgba(255, 107, 99, 0.35);
+  color: var(--text);
 }
 
 .btn-danger {
-  background: var(--danger);
+  background: var(--danger-strong);
   color: #fff;
 }
 
 .btn-danger-outline {
-  background: var(--surface);
+  background: transparent;
   color: var(--danger);
-  border-color: #e7a59d;
+  border-color: rgba(255, 107, 99, 0.5);
 }
 
 .btn:disabled {

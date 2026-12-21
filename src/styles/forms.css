@@ -68,15 +68,15 @@ fieldset.field {
 }
 
 .field input::placeholder {
-  color: #67676c; /* still 4.5:1 contrast on the grey input fill */
+  color: var(--placeholder);
 }
 
 .field input:focus,
 .field select:focus {
   outline: none;
-  background: var(--surface);
+  background: var(--fill);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.18);
+  box-shadow: 0 0 0 4px rgba(90, 169, 255, 0.22);
 }
 
 .field-error {
@@ -146,7 +146,7 @@ fieldset.field {
   height: 20px;
   margin-top: -10px;
   border-radius: 50%;
-  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
+  background: var(--accent-strong) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
     center / 12px no-repeat;
 }
 

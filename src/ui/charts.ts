@@ -25,11 +25,11 @@ Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 
 // One calm style for all charts.
 export const CHART_COLORS = {
-  series: '#257de0', // the single series colour (validated palette, slot 1)
-  ink: '#1c2430', // values printed on the chart
-  inkMuted: '#636366', // axis labels
-  grid: '#e7e7e7', // hairline gridlines
-  axis: '#c2c2c2', // the baseline
+  series: '#338ced', // the single series colour (validated palette, slot 1, dark-mode step)
+  ink: '#efefef', // values printed on the chart
+  inkMuted: '#a1a1aa', // axis labels
+  grid: '#2e2e36', // hairline gridlines
+  axis: '#4a4a52', // the baseline
 };
 
 Chart.defaults.font.family = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
@@ -101,7 +101,9 @@ export function categoryAxis() {
 
 /** Tooltip styling shared by all charts. */
 export const TOOLTIP_STYLE = {
-  backgroundColor: '#1c2430',
+  backgroundColor: '#f5f5f7', // a light tooltip stands out on the dark cards
+  titleColor: '#101016',
+  bodyColor: '#101016',
   padding: 10,
   cornerRadius: 8,
   displayColors: false,

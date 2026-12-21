@@ -23,8 +23,8 @@
 }
 
 .status-success {
-  background: #e7f5ec;
-  color: #14532d;
+  background: var(--success-soft);
+  color: var(--success-text);
 }
 
 .status-error {
@@ -32,16 +32,17 @@
   color: var(--danger);
 }
 
+/* The Undo toast is light on the dark page, so it stands out. */
 .status-neutral {
   margin: 0 0 var(--space-4);
-  background: var(--ink);
-  color: #fff;
+  background: #f5f5f7;
+  color: #101016;
   border-radius: 999px;
   padding-left: var(--space-5);
 }
 
 .status-neutral .btn-link {
-  color: #fff;
+  color: #0062e0;
 }
 
 /* ---------- Banner (sample data) ---------- */
