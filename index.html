@@ -2,12 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport-fit=cover lets env(safe-area-inset-*) work, so the bottom nav clears the iPhone home bar.
+         Zoom is never disabled: that would be an accessibility failure. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Track the past-paper mistakes you make, see your weakest topics, and get a weekly revision plan." />
-    <meta name="theme-color" content="#f6f7f9" />
+    <!-- The app is light-only, so native controls and the browser bar stay light, matching the white header. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>MistakeMap</title>
   </head>
   <body>
+    <noscript>
+      <p style="padding: 24px; font-family: system-ui, sans-serif">
+        MistakeMap needs JavaScript turned on to work. Your data is only ever stored in this browser.
+      </p>
+    </noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

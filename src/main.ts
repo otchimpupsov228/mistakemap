@@ -1,5 +1,6 @@
-import './styles.css';
+import './styles/index.css';
 import { startRouter, type Route } from './router';
+import { storageWorks } from './storage';
 import { el } from './ui/dom';
 import { dashboardView } from './views/dashboardView';
 import { dataView } from './views/dataView';
@@ -39,5 +40,13 @@ const header = el('header', { className: 'header' }, [
 
 const main = el('main', { className: 'main', attrs: { id: 'main' } });
 
-document.querySelector('#app')!.append(header, main);
+// If the browser blocks storage, nothing can be saved: say so clearly on every screen.
+const storageWarning = storageWorks()
+  ? null
+  : el('div', { className: 'storage-warning', attrs: { role: 'alert' } }, [
+      el('strong', { text: "MistakeMap can't save in this browser. " }),
+      'Storage is blocked (for example by a private window or by blocking all site data). Anything you enter will be lost when you close the page.',
+    ]);
+
+document.querySelector('#app')!.append(...[header, storageWarning, main].filter((part): part is HTMLElement => Boolean(part)));
 startRouter(ROUTES, main, '/dashboard');

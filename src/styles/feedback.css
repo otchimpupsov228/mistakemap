@@ -1,0 +1,81 @@
+/* ---------- Status messages ----------
+   They fade and rise in slightly, so they don't just pop into place. */
+.status:empty {
+  display: none;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-small);
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.status-success {
+  background: #e7f5ec;
+  color: #14532d;
+}
+
+.status-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.status-neutral {
+  margin: 0 0 var(--space-4);
+  background: #1c2430;
+  color: #fff;
+}
+
+.status-neutral .btn-link {
+  color: #fff;
+}
+
+/* ---------- Banner (sample data) ---------- */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent-soft);
+  border: 1px solid #c9d6f5;
+  border-radius: var(--radius);
+}
+
+.banner p {
+  margin: 0;
+}
+
+/* ---------- Empty states ---------- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-6) var(--space-5);
+}
+
+.empty-state p {
+  max-width: 46ch;
+  margin: 0 auto var(--space-5);
+}
+
+.empty-state-small {
+  padding: var(--space-5) 0 var(--space-3);
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}

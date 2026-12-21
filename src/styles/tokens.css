@@ -1,0 +1,48 @@
+/* ---------- Design tokens ----------
+   All colours, sizes and motion settings live here, so the app stays consistent.
+   Text colours meet WCAG AA contrast (4.5:1 or more) on their backgrounds. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #dfe3e8;
+  --border-strong: #b8c0ca;
+  --text: #1c2430;
+  --text-muted: #5a6573;
+  --accent: #2f5fd0;
+  --accent-hover: #254dad;
+  --accent-soft: #e8eefb;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+
+  /* One colour per error type, used for tags AND charts so a type always
+     looks the same. The fills are the first four slots of a palette that was
+     checked for colour-blind safety; the soft/text pairs pass 4.5:1 contrast. */
+  --careless-fill: #257de0;
+  --careless-bg: #e8f1fc;
+  --careless-text: #1b5fae;
+  --forgot-fill: #f47230;
+  --forgot-bg: #fdeee6;
+  --forgot-text: #a3430f;
+  --misunderstood-fill: #00b894;
+  --misunderstood-bg: #e0f5ef;
+  --misunderstood-text: #00695a;
+  --time-fill: #f2a600;
+  --time-bg: #fdf3da;
+  --time-text: #7a5300;
+
+  --radius: 14px;
+  --radius-small: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nav-height: 60px;
+
+  /* A strong ease-out: movement starts fast, so the UI feels responsive. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-card: 0 1px 2px rgba(28, 36, 48, 0.04), 0 2px 8px rgba(28, 36, 48, 0.04);
+}

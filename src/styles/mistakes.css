@@ -1,0 +1,132 @@
+/* ---------- Filters ---------- */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.filters .field {
+  margin: 0;
+}
+
+.filters label {
+  font-size: 0.875rem;
+}
+
+.list-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.list-summary p {
+  margin: 0;
+}
+
+/* ---------- Mistake list ---------- */
+.mistake-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mistake {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.mistake:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.mistake > * {
+  grid-column: 1;
+}
+
+.mistake-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.mistake-title {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.marks {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--danger);
+}
+
+.mistake-meta {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.mistake-note {
+  margin: var(--space-2) 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+/* Edit/Delete sit to the right of the entry on wide screens. */
+.mistake-actions {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  align-self: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.tag {
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tag-careless {
+  background: var(--careless-bg);
+  color: var(--careless-text);
+}
+.tag-forgot {
+  background: var(--forgot-bg);
+  color: var(--forgot-text);
+}
+.tag-misunderstood {
+  background: var(--misunderstood-bg);
+  color: var(--misunderstood-text);
+}
+.tag-time {
+  background: var(--time-bg);
+  color: var(--time-text);
+}
+.tag-sample {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-strong);
+}

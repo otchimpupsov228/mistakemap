@@ -1,0 +1,94 @@
+/* ---------- Buttons ----------
+   Every button shrinks slightly the moment it's pressed, so the app
+   feels like it heard you. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* comfortable to tap */
+  padding: var(--space-2) var(--space-5);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-small);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-danger-quiet {
+  background: transparent;
+  color: var(--danger);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.9rem;
+}
+
+/* A button that looks like a link (for small inline actions like Undo). */
+.btn-link {
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Hover effects only on devices with a real mouse. On phones a tap would
+   leave the hover style "stuck". */
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-secondary:hover {
+    background: var(--bg);
+  }
+  .btn-danger-quiet:hover,
+  .btn-danger-outline:hover {
+    background: var(--danger-soft);
+  }
+  .btn-danger:hover {
+    background: #8f1c13;
+  }
+  .choice:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* Touch screens: keep small buttons big enough to hit with a thumb. */
+@media (pointer: coarse) {
+  .btn-small,
+  .btn-link {
+    min-height: 44px;
+  }
+}

@@ -15,7 +15,12 @@ function emptyData(): AppData {
 
 /** Loads saved data, or returns empty data if there is none yet. */
 export function loadData(): AppData {
-  const text = localStorage.getItem(STORAGE_KEY);
+  let text: string | null;
+  try {
+    text = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return emptyData(); // storage is blocked; storageWorks() warns the user
+  }
   if (text === null) return emptyData();
 
   try {
@@ -31,7 +36,11 @@ export function loadData(): AppData {
   // The saved data is damaged. Keep a copy under another key instead of
   // silently losing it, then start fresh.
   console.warn('MistakeMap: saved data was unreadable; a copy was kept under', BROKEN_KEY);
-  localStorage.setItem(BROKEN_KEY, text);
+  try {
+    localStorage.setItem(BROKEN_KEY, text);
+  } catch {
+    // nothing more we can do
+  }
   return emptyData();
 }
 
@@ -42,6 +51,21 @@ export function loadData(): AppData {
 export function saveData(data: AppData): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * True if this browser lets us save. Some browsers block storage
+ * (for example with all cookies and site data turned off).
+ */
+export function storageWorks(): boolean {
+  try {
+    const testKey = 'mistakemap:test';
+    localStorage.setItem(testKey, '1');
+    localStorage.removeItem(testKey);
     return true;
   } catch {
     return false;
@@ -145,13 +169,21 @@ export function replaceAllData(data: AppData): boolean {
 
 /** Deletes all MistakeMap data from this browser. */
 export function deleteAllData(): void {
-  localStorage.removeItem(STORAGE_KEY);
-  localStorage.removeItem(BACKUP_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(BACKUP_KEY);
+  } catch {
+    // storage is blocked, so there's nothing saved to delete
+  }
 }
 
 /** The date ("YYYY-MM-DD") of your last export, or null if you've never exported. */
 export function getLastBackup(): string | null {
-  return localStorage.getItem(BACKUP_KEY);
+  try {
+    return localStorage.getItem(BACKUP_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function setLastBackup(date: string): void {
