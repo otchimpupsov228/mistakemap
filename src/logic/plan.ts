@@ -1,6 +1,7 @@
 import type { ErrorType, Mistake, PlanItem, Subject, WeeklyPlan } from '../types';
 import { addDays } from './dates';
-import { mostCommonErrorType, weekStart } from './stats';
+import { SUBJECT_LABELS } from '../options';
+import { mostCommonErrorType, weakestTopics, weekStart } from './stats';
 
 // The weekly plan generator. It is rule-based (no AI): the same mistakes on
 // the same day always give the same plan, and every rule can be explained.
@@ -17,6 +18,8 @@ import { mostCommonErrorType, weekStart } from './stats';
 //      topic's most common type of mistake.
 
 export const TOPICS_PER_WEEK = 3;
+/** The plan screen shows a preview line once there are at least this many mistakes. */
+export const PREVIEW_MIN_MISTAKES = 3;
 export const RECENT_DAYS = 14;
 export const BASE_MINUTES = 20;
 export const LONGER_MINUTES = 30;
@@ -133,4 +136,16 @@ export function planProgress(plan: WeeklyPlan): { done: number; total: number; m
     minutesDone: doneItems.reduce((sum, i) => sum + i.minutes, 0),
     minutesTotal: plan.items.reduce((sum, i) => sum + i.minutes, 0),
   };
+}
+
+/**
+ * A one-line taste of the plan, shown under "Make my plan" before it's made,
+ * e.g. "Based on your 16 mistakes, your weakest topic is Integration (Maths)."
+ * Uses the same "weakest topic" as the dashboard, so the two always agree.
+ * Returns null with fewer than PREVIEW_MIN_MISTAKES: too little to go on.
+ */
+export function planPreview(mistakes: Mistake[]): string | null {
+  if (mistakes.length < PREVIEW_MIN_MISTAKES) return null;
+  const [top] = weakestTopics(mistakes, 1);
+  return `Based on your ${mistakes.length} mistakes, your weakest topic is ${top.topic} (${SUBJECT_LABELS[top.subject]}).`;
 }

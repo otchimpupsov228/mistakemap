@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generatePlan, planProgress, rankTopics, TIPS } from '../src/logic/plan';
+import { generatePlan, planPreview, planProgress, PREVIEW_MIN_MISTAKES, rankTopics, TIPS } from '../src/logic/plan';
 import type { Mistake } from '../src/types';
 
 const TODAY = '2026-12-23'; // a Wednesday; the week starts Monday 21 Dec
@@ -141,5 +141,32 @@ describe('planProgress', () => {
     const plan = generatePlan([mistake({ topic: 'A', marksLost: 3 }), mistake({ topic: 'B' })], TODAY);
     plan.items[0].done = true;
     expect(planProgress(plan)).toEqual({ done: 1, total: 2, minutesDone: 20, minutesTotal: 40 });
+  });
+});
+
+describe('planPreview', () => {
+  it('shows nothing with fewer than 3 mistakes', () => {
+    expect(PREVIEW_MIN_MISTAKES).toBe(3);
+    expect(planPreview([])).toBeNull();
+    expect(planPreview([mistake({ id: 'a' }), mistake({ id: 'b' })])).toBeNull();
+  });
+
+  it('names the count and the weakest topic (most marks lost) once there are 3', () => {
+    const mistakes = [
+      mistake({ id: 'a', topic: 'Integration', marksLost: 2 }),
+      mistake({ id: 'b', subject: 'physics', topic: 'Momentum', marksLost: 5 }),
+      mistake({ id: 'c', topic: 'Integration', marksLost: 1 }),
+    ];
+    expect(planPreview(mistakes)).toBe('Based on your 3 mistakes, your weakest topic is Momentum (Physics).');
+  });
+
+  it('counts every mistake, including sample ones', () => {
+    const mistakes = [
+      mistake({ id: 'a', isSample: true }),
+      mistake({ id: 'b', isSample: true }),
+      mistake({ id: 'c', isSample: true, topic: 'Vectors', marksLost: 9 }),
+      mistake({ id: 'd' }),
+    ];
+    expect(planPreview(mistakes)).toBe('Based on your 4 mistakes, your weakest topic is Vectors (Maths).');
   });
 });

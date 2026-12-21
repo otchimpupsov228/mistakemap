@@ -167,3 +167,9 @@
   margin: 0;
   font-size: 0.9rem;
 }
+
+/* "Based on your 16 mistakes, your weakest topic is ..." under the button. */
+.plan-preview {
+  margin: var(--space-3) 0 0;
+  color: var(--text-muted);
+}

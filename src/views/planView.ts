@@ -3,6 +3,7 @@ import {
   BASE_MINUTES,
   generatePlan,
   LONGER_MINUTES,
+  planPreview,
   planProgress,
   RECENT_DAYS,
   TIMED_MINUTES,
@@ -39,7 +40,7 @@ export const planView: View = (container) => {
         ? noMistakes(() => render())
         : current
           ? planCard(current, render)
-          : startCard(plan, () => {
+          : startCard(plan, planPreview(mistakes), () => {
               savePlan(generatePlan(mistakes, todayISO()));
               render('h1');
             }),
@@ -54,7 +55,7 @@ export const planView: View = (container) => {
 
 // ---------- No plan yet this week ----------
 
-function startCard(lastPlan: WeeklyPlan | null, onMake: () => void): HTMLElement {
+function startCard(lastPlan: WeeklyPlan | null, preview: string | null, onMake: () => void): HTMLElement {
   // If there's a plan from an earlier week, say how it went.
   let lastWeekNote: HTMLElement | null = null;
   if (lastPlan && lastPlan.items.length > 0) {
@@ -73,6 +74,8 @@ function startCard(lastPlan: WeeklyPlan | null, onMake: () => void): HTMLElement
     }),
     lastWeekNote,
     el('button', { className: 'btn btn-primary', text: 'Make my plan', attrs: { type: 'button' }, on: { click: onMake } }),
+    // A taste of the plan, so the page is useful before the click.
+    preview && el('p', { className: 'plan-preview', text: preview }),
   ]);
 }
 

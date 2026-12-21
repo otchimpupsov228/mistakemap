@@ -20,7 +20,7 @@ using past papers.
 - [x] Log a mistake (level, subject, paper, topic, question reference, marks lost, error type, note, date), with checks: marks lost must be a whole number from 1 to 100, and the date can't be in the future
 - [x] List, filter (subject, topic, error type), edit and delete mistakes, with Undo after a delete
 - [x] Dashboard: your weakest topic, headline totals, and charts for weakest topics, types of mistake and mistakes per week, each with a "Show as a table" version
-- [x] Weekly plan generated from your own data, with tick-offs that are saved (see "How the weekly plan works" below)
+- [x] Weekly plan generated from your own data, with tick-offs that are saved (see "How the weekly plan works" below). Before you make it, once you have 3+ mistakes, it previews your weakest topic.
 - [x] Export and import all data as a JSON backup file. Imports are checked with the same rules as the form (whole marks above 0, no future dates), all or nothing, with a preview before anything is replaced
 - [x] Backup reminder, and a two-step "Delete all data"
 - [x] Sample data for trying it out: clearly labelled fake entries that can be cleared without touching your own
