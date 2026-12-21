@@ -75,3 +75,8 @@ h1[tabindex='-1']:focus {
 .muted {
   color: var(--text-muted);
 }
+
+/* Shown only when JavaScript is off. (No inline style, so the security policy allows it.) */
+.noscript {
+  padding: var(--space-5);
+}

@@ -175,7 +175,7 @@ function topicsCard(mistakes: Mistake[]): HTMLElement {
   const canvas = chartCanvas(
     `Bar chart of marks lost by topic. ${topics.map((t) => `${label(t)}: ${t.marksLost}`).join('; ')}.`,
   );
-  const box = el('div', { className: 'chart-box', attrs: { style: `height: ${topics.length * 48 + 40}px` } }, [canvas]);
+  const box = el('div', { className: 'chart-box', style: { height: `${topics.length * 48 + 40}px` } }, [canvas]);
 
   pendingCharts.push(() =>
     createBarChart(canvas, {
@@ -233,7 +233,7 @@ function typesCard(mistakes: Mistake[]): HTMLElement {
     stats
       .filter((s) => s.count > 0)
       .map((s) =>
-        el('div', { className: `segbar-part seg-${s.errorType}`, attrs: { style: `flex-grow: ${s.count}`, title: describe(s) } }, [
+        el('div', { className: `segbar-part seg-${s.errorType}`, style: { flexGrow: String(s.count) }, attrs: { title: describe(s) } }, [
           el('span', { className: 'segbar-label', text: `${percent(s)}%` }),
         ]),
       ),
@@ -280,7 +280,7 @@ function weeksCard(mistakes: Mistake[]): HTMLElement {
   const canvas = chartCanvas(
     `Column chart of mistakes per week, last ${WEEKS_SHOWN} weeks. ${weeks.map((w, i) => `${weekLabel(w, i)}: ${w.count}`).join('; ')}.`,
   );
-  const box = el('div', { className: 'chart-box', attrs: { style: 'height: 240px' } }, [canvas]);
+  const box = el('div', { className: 'chart-box', style: { height: '240px' } }, [canvas]);
 
   pendingCharts.push(() =>
     createBarChart(canvas, {

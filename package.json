@@ -19,5 +19,8 @@
   },
   "dependencies": {
     "chart.js": "^4.6.3"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

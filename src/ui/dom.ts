@@ -10,6 +10,11 @@ interface Props {
   className?: string;
   text?: string;
   attrs?: Record<string, string>;
+  /**
+   * Styles set one property at a time, e.g. { width: '40%' }. Done this way (not a
+   * style="..." attribute) because the site's security policy blocks inline style attributes.
+   */
+  style?: Partial<Record<'width' | 'height' | 'flexGrow', string>>;
   on?: Partial<Record<keyof HTMLElementEventMap, (event: Event) => void>>;
 }
 
@@ -24,6 +29,8 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   for (const [name, value] of Object.entries(props.attrs ?? {})) {
     node.setAttribute(name, value);
   }
+  if (props.attrs && 'style' in props.attrs) throw new Error('Use the style option, not a style attribute');
+  Object.assign(node.style, props.style);
   for (const [eventName, handler] of Object.entries(props.on ?? {})) {
     if (handler) node.addEventListener(eventName, handler);
   }

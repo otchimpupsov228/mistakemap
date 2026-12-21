@@ -3,6 +3,8 @@
 > A mistake tracker for students doing past-paper revision.
 > Built for the **Cosmo Hacks** hackathon (theme: *Tech for Student & Community Life*).
 
+**Try it:** _live link coming soon_
+
 ## The problem
 
 Students redo past papers but forget which questions they got wrong and why.
@@ -52,6 +54,21 @@ npm run preview  # serve the built site, to check it before deploying
 To try it on your phone, run `npm run dev -- --host`, then open the "Network" address it prints
 on a phone that's on the same Wi-Fi.
 
+### Deploying
+
+The live site is on **Cloudflare Pages**, connected to this GitHub repo, so every push to `main`
+rebuilds it automatically. The settings are:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node version | from `.node-version` (22.16.0) |
+
+There's no server and no environment secrets: it's a static site. `public/_headers` adds security
+headers, including a strict Content Security Policy that only lets the page load its own files.
+
 ### Where things are
 
 | Folder | What's in it |
@@ -73,6 +90,7 @@ on a phone that's on the same Wi-Fi.
 | Vitest | Test runner made by the Vite team, so it needs no extra setup. |
 | Hash routes (`#/plan`) | Every screen has its own link and the back button works, without needing server setup. |
 | No `innerHTML` | All text you type is put on the page as plain text, so it can never run as code. |
+| Strict security headers | Even if something slipped through, the browser refuses to run scripts or load anything from other websites. |
 
 ## Privacy
 

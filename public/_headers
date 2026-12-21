@@ -1,0 +1,17 @@
+# Cloudflare Pages reads this file and adds these security headers to every page.
+# (It has no effect on `npm run dev`.)
+/*
+  # Only load scripts, styles, images and fonts from this site. Nothing is ever sent to another server.
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  # Don't let other sites put this app inside a frame (stops click-jacking).
+  X-Frame-Options: DENY
+  # Browsers must trust the file type the server says, not guess it.
+  X-Content-Type-Options: nosniff
+  # Don't tell other sites which page a link was clicked on.
+  Referrer-Policy: no-referrer
+  # The app never needs the camera, microphone or location.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Built files have a content hash in their name, so they can be cached for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

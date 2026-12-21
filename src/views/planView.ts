@@ -113,7 +113,7 @@ function planCard(plan: WeeklyPlan, render: (focusId?: string) => void): HTMLEle
       el('div', {
         className: 'meter',
         attrs: { role: 'progressbar', 'aria-label': 'Minutes done', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(percent) },
-      }, [el('div', { className: 'meter-fill', attrs: { style: `width: ${percent}%` } })]),
+      }, [el('div', { className: 'meter-fill', style: { width: `${percent}%` } })]),
     ]),
 
     allDone &&
