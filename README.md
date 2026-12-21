@@ -3,7 +3,7 @@
 > A mistake tracker for students doing past-paper revision.
 > Built for the **Cosmo Hacks** hackathon (theme: *Tech for Student & Community Life*).
 
-**Try it:** _live link coming soon_
+**Try it:** https://mistakemap.huseynr-mecidov.workers.dev
 
 ## The problem
 
